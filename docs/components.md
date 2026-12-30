@@ -78,3 +78,28 @@
 - `.bottom-bar`：底部固定操作栏（如"合计 + 去结算"）
 - `.fab`：悬浮主按钮
 - 静态展示浮层：`.scrim` + `.sheet`（底部弹出面板）· `.toast`
+
+## 按任务选择组件与动效
+
+先确定用户要完成的操作和设备输入方式，再从下表选用相关模式。优先复用项目组件、当前风格的 tokens 和上述组件词汇。以下仓库供设计参考，不能假定预览器已安装其依赖。屏幕片段不引入 JSX、外部脚本或未注册的特效属性。静态稿直接展示关键状态，交互要求留给实现与验收。复制源码、图标或素材前逐项核对对应版本的许可和署名要求。
+
+| 用户任务 | 设计参考 | 选用与验收 |
+|---|---|---|
+| 填写表单、确认操作 | [shadcn/ui](https://github.com/shadcn-ui/ui)、[Radix UI](https://github.com/radix-ui/primitives) | 保留字段标签，错误紧邻字段并说明如何修正。提交中避免重复操作。模态框打开后将焦点移入，关闭后还给触发按钮。手机上短选项可用 .sheet，桌面支持键盘操作。 |
+| 识别操作、切换主题 | [Lucide](https://github.com/lucide-icons/lucide)、[react-toggle-dark-mode](https://github.com/JoseRFelix/react-toggle-dark-mode) | 同一操作跨屏使用同一已支持的 data-icon 名称。纯图标按钮提供可访问名称。主题切换显示当前模式，深浅两套颜色均检查文字和焦点对比度。 |
+| 搜索命令、上传文件 | [cmdk](https://github.com/pacocoursey/cmdk)、[react-dropzone](https://github.com/react-dropzone/react-dropzone) | 桌面命令面板支持方向键、回车和退出，触屏保留可见搜索入口。上传同时提供文件选择按钮，标明格式和大小限制，失败时保留成功项并允许单项重试。 |
+| 阅读趋势、比较数据 | [ECharts](https://github.com/apache/echarts) | 时间趋势用折线，类别比较用条形，目标完成度用进度条。标注周期、单位和关键数值，缺失值与零分开。触屏和静态稿无需悬停即可读出结论。 |
+| 理解页面变化 | [Motion](https://github.com/motiondivision/motion)、[Anime.js](https://github.com/juliangarnier/anime) | 按压反馈可从 100ms 起，抽屉进出可从 300ms 起，优先使用风格已有参数。手势跟随可用弹簧，只有多阶段演示才编排时间轴。连续操作可打断过渡。 |
+| 关注品牌或产品亮点 | [Magic UI](https://github.com/magicuidesign/magicui)、[React Bits](https://github.com/DavidHDev/react-bits)、[React Three Fiber](https://github.com/pmndrs/react-three-fiber) | 数值变化、交互背景、三维展示按目的选一项。只在空间关系有助于理解产品时使用 3D，准备同视角静态图。装饰层不能遮字或拦截点击。 |
+| 解释流程、维护设计资产 | [Excalidraw](https://github.com/excalidraw/excalidraw)、[Penpot](https://github.com/penpot/penpot) | 教程或架构说明用有方向和文字标注的流程图。维护组件时记录变体、状态与 token 对应关系，跨屏复用同一组件。 |
+
+### 动效等级
+
+按任务选择能说明变化的最低等级。单屏默认只安排一处主动吸引注意力的动画，用户触发的操作反馈可独立保留。
+
+- **L0 静态**　低性能设备或偏好减少动态效果时，直接显示结果、进度文字或静态图。
+- **L1 操作反馈**　按压、选中、焦点变化。表单、金融交易和高频工具默认使用。
+- **L2 空间过渡**　抽屉、展开、导航切换。适合 App、小程序和桌面工作区。
+- **L3 内容强调**　统计复盘或会员页可突出一次关键数值变化，交易金额直接呈现最终值。
+- **L4 环境动效**　品牌展示页可用动态背景，离屏暂停，持续播放时提供暂停方式。
+- **L5 三维交互**　用于需要旋转查看或拆解的产品展示，加载失败仍可查看核心信息并完成主操作。

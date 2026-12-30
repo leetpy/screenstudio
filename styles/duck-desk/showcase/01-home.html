@@ -1,0 +1,37 @@
+<!-- title: 鸭鸭工作台 -->
+<main class="page dd">
+<header>
+  <div><h1><span>又要整理？</span><br>我刚坐下。</h1><a href="07-clean" class="hint" >38 个副本 · 可清理 66 MB ›</a></div>
+  <button class="duck" aria-label="叫醒鸭鸭" onclick="this.classList.toggle('awake');this.closest('header').querySelector('h1').innerHTML=this.classList.contains('awake')?'<span>醒了醒了。</span><br>这就来。':'<span>又要整理？</span><br>我刚坐下。'"><img alt="" src="/style-assets/duck-desk/alarm.svg"></button>
+</header>
+<div class="tools"><a href="03-note#new" ><i data-icon="edit"></i>写笔记</a>
+<a href="02-files#photos" ><i data-icon="scan"></i>扫描件</a>
+<a href="08-voice" ><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>语音笔记</a>
+<a href="05-create#remind" ><i data-icon="bell"></i>提醒</a></div>
+<section class="panel">
+  <div class="line"><div class="pair"><i data-icon="bell"></i>下一件事</div><a href="05-create#remind" class="hint" >添加提醒 ›</a></div>
+  <label class="line"><div><h2>给窗台的薄荷浇水</h2><small>明天 上午 9:00 · 每周三</small></div><input type="checkbox" aria-label="完成浇水" onchange="this.closest('label').querySelector('small').textContent=this.checked?'已完成 · 下周三再提醒':'明天 上午 9:00 · 每周三'"></label>
+</section>
+<h3>我的桌面</h3>
+<div class="tiles">
+<a href="02-files" class="panel tile" ><div class="pair"><i data-icon="book"></i>我的文件</div><div><strong>1,971</strong><small>份文件</small></div><img alt="" src="/style-assets/duck-desk/shelf.svg"></a>
+<a href="06-search#笔记" class="panel tile" ><div class="pair"><i data-icon="edit"></i>学校</div><div><strong>2</strong><small>篇笔记</small></div><img alt="" src="/style-assets/duck-desk/run.svg"></a>
+<a href="06-search#收藏" class="panel tile" ><div class="pair"><i data-icon="moon"></i>睡前阅读</div><div><strong>3</strong><small>篇收藏</small></div><img alt="" src="/style-assets/duck-desk/sleep.svg"></a>
+<a href="04-quiz" class="panel tile" ><div class="pair"><i data-icon="sparkle"></i>复习室</div><div><strong>10</strong><small>道题</small></div><img alt="" src="/style-assets/duck-desk/school.svg"></a>
+</div>
+<nav><a href="01-home" aria-label="工作台" aria-current="page"><i data-icon="grid"></i></a>
+<a href="02-files" aria-label="文件" ><i data-icon="book"></i></a>
+<a href="05-create" class="add" aria-label="创建" ><i data-icon="plus"></i></a>
+<a href="06-search" aria-label="搜索" ><i data-icon="search"></i></a>
+<a href="12-settings" aria-label="设置" ><i data-icon="sliders"></i></a></nav>
+<dialog class="dd-sheet" aria-labelledby="dd-create-title">
+<div class="line"><h2 id="dd-create-title">今天记点什么？</h2><button class="hit" aria-label="收起" onclick="this.closest('dialog').close()"><i data-icon="x"></i></button></div>
+<div class="tools"><a href="03-note#new" ><i data-icon="edit"></i>写笔记</a>
+<a href="05-create#scan" ><i data-icon="scan"></i>导入扫描件</a>
+<a href="08-voice" ><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>录音</a>
+<a href="05-create#remind" ><i data-icon="bell"></i>提醒</a>
+<a href="04-quiz" ><i data-icon="sparkle"></i>测验</a>
+<a href="06-search" ><i data-icon="search"></i>查资料</a></div>
+</dialog>
+</main>
+<script src="/style-assets/duck-desk/desk.js"></script>

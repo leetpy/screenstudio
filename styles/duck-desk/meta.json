@@ -1,0 +1,21 @@
+{
+  "name": "鸭鸭值班室",
+  "en": "Duck Desk",
+  "category": "效率",
+  "scene": "个人工作台 · 文件管理与学习",
+  "summary": "白底黑字、雾灰圆角卡和一只不情愿上班的手绘白鸭。",
+  "platform": "mobile",
+  "order": 82,
+  "swatch": [
+    "#FFFFFF",
+    "#F4F4F5",
+    "#101010",
+    "#FF912F"
+  ],
+  "swatches": [
+    "#FFFFFF",
+    "#F4F4F5",
+    "#101010",
+    "#FF912F"
+  ]
+}

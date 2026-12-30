@@ -1,0 +1,16 @@
+<!-- title: 快捷创建 -->
+<main class="page dd">
+<header><a href="01-home" class="pair" ><i data-icon="chevron-left"></i>创建</a></header>
+<div class="line"><h1><span>又来活了。</span><br>先记哪件？</h1><img alt="" src="/style-assets/duck-desk/write.svg"></div>
+<section class="panel">
+<a href="03-note#new" class="line row" ><div class="pair"><i data-icon="edit"></i><div>写笔记<small></small></div></div><i data-icon="chevron-right"></i></a><a href="08-voice" class="line row" ><div class="pair"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg><div>语音录制<small></small></div></div><i data-icon="chevron-right"></i></a><a href="04-quiz" class="line row" ><div class="pair"><i data-icon="sparkle"></i><div>新建测验<small></small></div></div><i data-icon="chevron-right"></i></a>
+<button type="button" id="scan" class="pair row" data-image-picker aria-describedby="image-help"><i data-icon="scan"></i>导入扫描件</button>
+<small id="image-help">选择本机图片，仅在本页预览</small>
+<div id="image-status" role="status"></div>
+<div id="scan-preview"></div>
+</section>
+<form id="remind" class="panel">
+<h2>添加提醒</h2><input name="task" aria-label="提醒内容" required placeholder="提醒我做什么？"><input type="time" aria-label="提醒时间" name="time" value="09:00" required><button type="submit" class="action">添加提醒</button><output></output>
+</form>
+</main>
+<script src="/style-assets/duck-desk/desk.js"></script>

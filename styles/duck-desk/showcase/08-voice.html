@@ -1,0 +1,39 @@
+<!-- title: 语音录制 -->
+<main class="page dd">
+<header><a href="01-home" class="pair" ><i data-icon="chevron-left"></i>语音笔记</a></header>
+<div class="center"><img alt="" src="/style-assets/duck-desk/voice.svg"><strong class="dd-total" id="timer">00:00</strong><small id="state" role="status">录制演示 · 不使用麦克风</small></div>
+<div class="wave"><i style="height:12%;animation-delay:-0ms"></i><i style="height:39%;animation-delay:-37ms"></i><i style="height:56%;animation-delay:-74ms"></i><i style="height:57%;animation-delay:-111ms"></i><i style="height:45%;animation-delay:-148ms"></i><i style="height:27%;animation-delay:-185ms"></i><i style="height:12%;animation-delay:-222ms"></i><i style="height:14%;animation-delay:-259ms"></i><i style="height:22%;animation-delay:-296ms"></i><i style="height:44%;animation-delay:-333ms"></i><i style="height:65%;animation-delay:-370ms"></i><i style="height:75%;animation-delay:-407ms"></i><i style="height:70%;animation-delay:-444ms"></i><i style="height:51%;animation-delay:-481ms"></i><i style="height:24%;animation-delay:-518ms"></i><i style="height:23%;animation-delay:-555ms"></i><i style="height:33%;animation-delay:-592ms"></i><i style="height:29%;animation-delay:-629ms"></i><i style="height:14%;animation-delay:-666ms"></i><i style="height:26%;animation-delay:-703ms"></i><i style="height:33%;animation-delay:-740ms"></i><i style="height:26%;animation-delay:-777ms"></i><i style="height:18%;animation-delay:-814ms"></i><i style="height:45%;animation-delay:-851ms"></i><i style="height:67%;animation-delay:-888ms"></i><i style="height:76%;animation-delay:-925ms"></i><i style="height:68%;animation-delay:-962ms"></i><i style="height:49%;animation-delay:-999ms"></i><i style="height:27%;animation-delay:-1036ms"></i><i style="height:12%;animation-delay:-1073ms"></i><i style="height:14%;animation-delay:-1110ms"></i><i style="height:22%;animation-delay:-1147ms"></i><i style="height:41%;animation-delay:-1184ms"></i><i style="height:55%;animation-delay:-1221ms"></i><i style="height:57%;animation-delay:-1258ms"></i><i style="height:44%;animation-delay:-1295ms"></i><i style="height:18%;animation-delay:-1332ms"></i><i style="height:33%;animation-delay:-1369ms"></i><i style="height:53%;animation-delay:-1406ms"></i></div>
+<button id="record" class="action"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>开始录制</button>
+<div class="line recorder"><button id="flag" disabled>标记</button><button id="done" disabled>完成</button></div>
+<div id="flags" aria-live="polite" hidden></div>
+<a href="03-note#new" class="backlink" >打开空白笔记</a>
+</main>
+<script src="/style-assets/duck-desk/desk.js"></script>
+<script>
+(()=>{
+let seconds=0,timer
+const flag=document.querySelector('#flag'),flags=document.querySelector('#flags')
+flag.onclick=()=>{
+  const stamp=document.querySelector('#timer').textContent
+  if(flags.lastElementChild?.textContent===stamp)return
+  const marker=document.createElement('span')
+  marker.textContent=stamp
+  flags.append(marker)
+  flags.hidden=false
+}
+const start=document.querySelector('#record'),done=document.querySelector('#done'),state=document.querySelector('#state')
+function stop(){clearInterval(timer);timer=null;document.querySelector('.wave').classList.remove('live')}
+start.onclick=()=>{
+  if(timer){stop();state.textContent='已暂停 · 演示';start.textContent='继续录制';return}
+  flag.disabled=done.disabled=false
+  start.textContent='暂停录制'
+  state.textContent='模拟录制中'
+  document.querySelector('.wave').classList.add('live')
+  timer=setInterval(()=>{
+    seconds++
+    document.querySelector('#timer').textContent=[Math.floor(seconds/60),seconds%60].map(n=>String(n).padStart(2,'0')).join(':')
+  },1000)
+}
+done.onclick=()=>{stop();state.textContent='演示结束 · 未保存音频';start.hidden=done.parentElement.hidden=true}
+})()
+</script>

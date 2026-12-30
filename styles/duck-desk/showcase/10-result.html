@@ -1,0 +1,41 @@
+<!-- title: 测验结果 -->
+<main class="page dd">
+<header><a href="01-home" class="pair" ><i data-icon="chevron-left"></i>测验结果</a></header>
+<div class="line report"><div><small>答对题数</small><strong id="score">8 / 10</strong></div><img alt="" src="/style-assets/duck-desk/win.svg"></div>
+<progress aria-label="正确率" max="10" value="8"></progress>
+<h2 id="review">再看一眼这两题。</h2>
+<section id="mistakes"></section>
+<a href="09-practice" class="action" >只练错题</a>
+<a href="09-practice" class="backlink" >整组重练</a>
+<a href="03-note" class="backlink" >复习课堂笔记</a>
+</main>
+<script src="/style-assets/duck-desk/desk.js"></script>
+<script src="/style-assets/duck-desk/questions.js"></script>
+<script>
+(()=>{
+const missed=(params.has('miss')?indices('miss'):[1,4]).filter(i=>deck.includes(i))
+const score=total-missed.length
+const get=s=>document.querySelector('.dd '+s)
+get('#score').textContent=score+' / '+total
+get('progress').max=total
+get('progress').value=score
+get('#review').textContent=missed.length?'再看一眼这 '+missed.length+' 题。':'全对！今天可以提前下班。'
+if(score<total/2)get('.report img').src='/style-assets/duck-desk/read.svg'
+for(const i of missed){
+  const row=document.createElement('details')
+  row.className='row'
+  const title=document.createElement('summary')
+  title.textContent=bank[i][0]
+  row.append(title,bank[i][1]+'。'+explanations[i])
+  get('#mistakes').append(row)
+}
+params.delete('miss')
+params.delete('retry')
+const retry=get('.action')
+retry.hidden=!missed.length
+get('a.backlink').href='09-practice?'+params
+if(!missed.length)get('a.backlink').className='action'
+params.set('retry',missed.join(','))
+retry.href='09-practice?'+params
+})()
+</script>

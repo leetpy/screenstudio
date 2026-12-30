@@ -1,0 +1,76 @@
+<!-- title: 课堂笔记 -->
+<main class="page dd">
+<header><a href="02-files" class="pair" ><i data-icon="chevron-left"></i>课堂笔记</a><div class="pair"><button class="hit" aria-label="切换大字" onclick="this.closest('main').classList.toggle('large')">Aa</button><button class="hit" id="reading" aria-pressed="false">阅读</button></div></header>
+<article class="panel paper">
+  <div><small>生物学 · 第 4 周</small><h2 contenteditable="true">细胞膜与物质运输</h2></div>
+  <div><div class="pair player"><button class="hit" aria-label="播放或暂停演示" id="play">▶</button><input type="range" min="0" max="35" value="19" aria-label="录音进度"><small id="time">0:19 / 0:35</small></div><small>课堂录音 · 进度演示</small></div>
+  <div><small>录音转写</small><p class="hint" id="words">细胞膜就像一道有门卫的关卡，它可以<mark>选择性</mark>地让一些物质进出细胞。</p></div>
+  <div id="body" data-placeholder="写点什么……" contenteditable="true"><b>哪些物质能直接通过？</b><p>氧气和二氧化碳可以直接穿过脂双层。葡萄糖分子较大，需要转运蛋白帮忙。</p><br><b>下次实验</b><p>观察洋葱表皮细胞在盐水中的变化。</p></div>
+  <small>轻点正文编辑 · 修改仅在当前页保留</small>
+</article>
+<div id="image-status" role="status"></div>
+<nav><button onclick="document.querySelector('#body').focus()"><i data-icon="edit"></i>文字</button><button type="button" data-image-picker><i data-icon="camera"></i>图片</button><a href="08-voice" ><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>录音</a><a href="04-quiz" id="quiz"><i data-icon="sparkle"></i>新建测验</a></nav>
+<dialog aria-label="离开笔记"><h2>离开后会丢失修改</h2><p>本页未保存到设备。可以返回编辑并复制正文。</p><button class="action" onclick="this.closest('dialog').close()">继续编辑</button><a class="backlink" id="leave">放弃修改并离开</a></dialog>
+</main>
+<script src="/style-assets/duck-desk/desk.js"></script>
+<script>
+(()=>{
+const get=s=>document.querySelector('.dd '+s)
+const bar=get('[type=range]'),play=get('#play')
+let timer
+const phrases=['细胞膜','就像一道','有门卫的','关卡，','它可以','选择性','地让一些','物质','进出细胞。']
+const timings=[0,3,7,11,14,18,22,26,30]
+const words=get('#words')
+words.replaceChildren(...phrases.map(text=>{
+  const span=document.createElement('span')
+  span.textContent=text
+  return span
+}))
+function update(){
+  bar.style.setProperty('--played',bar.value/35*100+'%')
+  const current=timings.findLastIndex(t=>t<=+bar.value)
+  Array.from(words.children).forEach((el,i)=>el.classList.toggle('spoken',i===current))
+  get('#time').textContent='0:'+bar.value.padStart(2,'0')+' / 0:35'
+  if(+bar.value===35)stop()
+}
+function stop(){clearInterval(timer);timer=null;play.textContent='▶'}
+update()
+bar.oninput=update
+const reading=get('#reading')
+const draft=get('.paper>small')
+let changed=false
+get('article').addEventListener('input',event=>{
+  if(event.target===bar)return
+  changed=true
+  draft.textContent='有未保存的修改 · 离开本页将丢失'
+})
+reading.onclick=()=>{
+  const view=get('article').classList.toggle('reading')
+  reading.setAttribute('aria-pressed',String(view))
+  reading.textContent=view?'编辑':'阅读'
+  for(const el of [get('h2'),get('#body')])el.contentEditable=String(!view)
+  get('nav').hidden=draft.hidden=view
+}
+document.querySelector('.dd').addEventListener('click',event=>{
+  const link=event.target.closest('a')
+  if(!changed||!link||link.id==='leave')return
+  event.preventDefault()
+  get('#leave').href=deskLink(link.href)
+  get('dialog').showModal()
+})
+play.onclick=()=>{
+  if(timer)return stop()
+  if(+bar.value===35)bar.value=0
+  play.textContent='Ⅱ'
+  timer=setInterval(()=>{bar.stepUp();update()},1000)
+}
+if(['#new','#lab'].includes(location.hash)){
+  const lab=location.hash==='#lab'
+  get('h2').textContent=lab?'洋葱表皮实验':'无标题笔记'
+  get('#body').textContent=lab?'将洋葱表皮放入盐水，观察细胞失水，再换清水观察复原过程。':''
+  get('article').children[1].hidden=get('article').children[2].hidden=true
+  get('.paper').style.gridTemplateRows='auto 1fr auto'
+  get('#quiz').hidden=true
+}
+})()
+</script>

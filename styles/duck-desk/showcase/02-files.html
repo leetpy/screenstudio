@@ -1,0 +1,39 @@
+<!-- title: 我的文件 -->
+<main class="page dd">
+<header><h1>我的文件</h1><a href="06-search" class="hit" aria-label="搜索文件"><i data-icon="search"></i></a></header>
+<section class="line panel stats">
+  <div><strong class="dd-total">1,971</strong><small>份文件 · 11 GB / 20 GB</small><progress value="11" max="20" aria-label="存储空间已用 55%"></progress><a href="07-clean" class="action" >整理重复文件</a></div>
+  <img alt="" src="/style-assets/duck-desk/search.svg">
+</section>
+<div class="tools"><a href="11-empty" ><i data-icon="shield"></i>私密空间</a>
+<a href="06-search#笔记" ><i data-icon="book"></i>文档</a>
+<a href="06-search#PDF" ><i data-icon="list"></i>PDF</a>
+<a href="06-search" ><i data-icon="clock"></i>最近使用</a></div>
+<h3>鸭鸭找到了</h3>
+<section class="panel" id="photos">
+  <div class="line"><div><div class="pair"><i data-icon="camera"></i>画册扫描件</div><strong>126</strong><small>842 MB</small></div><img alt="" src="/style-assets/duck-desk/read.svg"></div>
+  <div class="photos"><button onclick="this.closest('section').querySelector('dialog img').src=this.firstChild.src;this.closest('section').querySelector('dialog').showModal()"><img src="/style-assets/duck-desk/436535.jpg" alt="麦田与柏树"></button>
+<button onclick="this.closest('section').querySelector('dialog img').src=this.firstChild.src;this.closest('section').querySelector('dialog').showModal()"><img src="/style-assets/duck-desk/436528.jpg" alt="鸢尾花"></button>
+<button onclick="this.closest('section').querySelector('dialog img').src=this.firstChild.src;this.closest('section').querySelector('dialog').showModal()"><img src="/style-assets/duck-desk/436527.jpg" alt="开花的果园"></button></div>
+  <dialog><img alt="扫描预览"><button class="action" onclick="this.parentElement.close()">关闭预览</button></dialog>
+</section>
+<div class="tiles">
+<a href="07-clean" class="panel" ><div class="pair"><i data-icon="list"></i>重复文件</div><strong>38</strong><small>66 MB</small></a>
+<a href="06-search#大文件" class="panel" ><div class="pair"><i data-icon="bookmark"></i>大文件</div><strong>2</strong><small>1.2 GB</small></a>
+</div>
+<nav><a href="01-home" aria-label="工作台" ><i data-icon="grid"></i></a>
+<a href="02-files" aria-label="文件" aria-current="page"><i data-icon="book"></i></a>
+<a href="05-create" class="add" aria-label="创建" ><i data-icon="plus"></i></a>
+<a href="06-search" aria-label="搜索" ><i data-icon="search"></i></a>
+<a href="12-settings" aria-label="设置" ><i data-icon="sliders"></i></a></nav>
+<dialog class="dd-sheet" aria-labelledby="dd-create-title">
+<div class="line"><h2 id="dd-create-title">今天记点什么？</h2><button class="hit" aria-label="收起" onclick="this.closest('dialog').close()"><i data-icon="x"></i></button></div>
+<div class="tools"><a href="03-note#new" ><i data-icon="edit"></i>写笔记</a>
+<a href="05-create#scan" ><i data-icon="scan"></i>导入扫描件</a>
+<a href="08-voice" ><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>录音</a>
+<a href="05-create#remind" ><i data-icon="bell"></i>提醒</a>
+<a href="04-quiz" ><i data-icon="sparkle"></i>测验</a>
+<a href="06-search" ><i data-icon="search"></i>查资料</a></div>
+</dialog>
+</main>
+<script src="/style-assets/duck-desk/desk.js"></script>

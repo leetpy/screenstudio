@@ -1,0 +1,55 @@
+<!-- title: 重复文件清理 -->
+<main class="page dd">
+<header><a href="02-files" class="pair" ><i data-icon="chevron-left"></i>重复文件</a></header>
+<div class="line"><h1><span>怎么有两个？</span><br>留一份就够。</h1><img alt="" src="/style-assets/duck-desk/twins.svg"></div>
+<h3>仅选择副本 · 原件保留</h3>
+<section class="panel" id="copies">
+<label class="line row"><div><b>画册扫描件</b><small>18 份副本 · 42 MB</small></div><input type="checkbox" checked data-count="18" value="42"></label>
+<label class="line row"><div><b>课堂笔记</b><small>12 份副本 · 8 MB</small></div><input type="checkbox" checked data-count="12" value="8"></label>
+<label class="line row"><div><b>录音备份</b><small>8 份副本 · 16 MB</small></div><input type="checkbox" checked data-count="8" value="16"></label>
+</section>
+<details class="row"><summary>查看保留规则</summary>
+<p>同组中保留最早创建的文件，清理内容完全相同的副本。</p>
+<div class="line"><small>画册扫描件 · 原件<br>3 月 12 日 09:41</small><b>保留</b></div>
+<div class="line"><small>画册扫描件 (1)<br>3 月 12 日 09:43</small><b>副本</b></div></details>
+<small>仅演示清理流程，不会删除设备文件。</small>
+<button id="clean" class="action">清理 38 份副本 · 66 MB</button>
+<dialog aria-label="确认清理"><h2>仅清理选中的副本？</h2><p>原件全部保留，本次操作仅作演示。</p><button id="accept" class="action">确认清理</button><button class="backlink" onclick="this.parentElement.close()">取消</button></dialog>
+<button class="action" id="undo" hidden>撤销清理</button>
+<output aria-live="polite"></output>
+<a href="02-files" class="backlink" >返回文件</a>
+</main>
+<script src="/style-assets/duck-desk/desk.js"></script>
+<script>
+(()=>{
+const list=document.querySelector('#copies'),btn=document.querySelector('#clean'),msg=document.querySelector('.dd output')
+list.onchange=()=>{
+  let n=0,v=0
+  for(const box of list.querySelectorAll(':checked')){n+=+box.dataset.count;v+=+box.value}
+  btn.disabled=!n
+  btn.textContent='清理 '+n+' 份副本 · '+v+' MB'
+}
+const dialog=document.querySelector('.dd dialog'),undo=document.querySelector('#undo')
+btn.onclick=()=>{
+  dialog.querySelector('h2').textContent=btn.textContent+'？'
+  dialog.showModal()
+}
+undo.onclick=()=>{
+  document.querySelector('.dd details').hidden=list.hidden=btn.hidden=false
+  document.querySelector('.dd img').src='/style-assets/duck-desk/twins.svg'
+  document.querySelector('.dd h1').innerHTML='<span>怎么有两个？</span><br>留一份就够。'
+  document.querySelector('.dd h3').hidden=false
+  undo.hidden=true
+  msg.textContent='已撤销，所有副本均已恢复'
+}
+document.querySelector('#accept').onclick=()=>{
+  dialog.close()
+  document.querySelector('.dd h3').hidden=true
+  document.querySelector('.dd h1').innerHTML='<span>整理好了。</span><br>我歇会儿。'
+  undo.hidden=false
+  msg.textContent='模拟完成 · 已'+btn.textContent
+  document.querySelector('.dd details').hidden=list.hidden=btn.hidden=true
+  document.querySelector('.dd img').src='/style-assets/duck-desk/win.svg'
+}
+})()
+</script>

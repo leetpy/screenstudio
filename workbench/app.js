@@ -60,7 +60,7 @@ async function load() {
   state = await (await fetch('/api/state')).json();
   const curCount = state?.screens?.length || 0;
   // 本地工作台：当首次从 0 屏生成出新页面时，自动切到「我的项目」多屏画布实时展示
-  if (!IS_PUBLIC_DEMO && prevScreenCount === 0 && curCount > 0 && view === 'gallery') {
+  if (!IS_PUBLIC_DEMO && prevScreenCount === 0 && curCount > 0 && view === 'gallery' && !location.hash) {
     view = 'project';
   }
   prevScreenCount = curCount;
@@ -82,7 +82,7 @@ function backToGallery() {
   const plat = detailData?.style?.platform;
   document.body.classList.remove('is-watch-detail', 'is-fold-detail', 'is-fold-wide-detail', 'is-desk-detail', 'is-web-detail');
   view = plat && plat !== 'mobile' && WIDE_CHANNELS[plat] ? plat : 'gallery';
-  const backHash = view === 'gallery' ? '' : `#${view}`;
+  const backHash = '#' + view;
   if (location.hash !== backHash) history.replaceState(null, '', `${location.pathname}${location.search}${backHash}`);
   render();
   if (view === 'gallery') requestAnimationFrame(() => $('#stage').scrollTo({ top: galleryScroll, left: 0 }));
@@ -429,7 +429,6 @@ function render() {
 
   renderFeedback();
   $('#mcpCfg').textContent = `screenstudio setup --dir ${state.dir || './design'}`;
-  $('#lan').textContent = `${state.lan}/m`;
 }
 
 const WIDE_CHANNELS = {
@@ -697,7 +696,7 @@ function renderWideChannelView(channel) {
         <button class="wide-btn is-primary" type="button" data-go-gallery>${en ? 'Browse 44 Mobile Styles →' : '先浏览 44 套移动端风格 →'}</button>
       </div>
     </div>`;
-  box.querySelector('[data-go-gallery]')?.addEventListener('click', () => { view = 'gallery'; render(); });
+  box.querySelector('[data-go-gallery]')?.addEventListener('click', () => { location.hash = 'gallery'; });
 }
 
 /* ---------- gallery ---------- */
@@ -1014,7 +1013,7 @@ $('#mode').addEventListener('click', (e) => {
   if (!b) return;
   if (view === 'gallery') galleryScroll = $('#stage').scrollTop;
   view = b.dataset.m;
-  const nextHash = view === 'gallery' ? '' : `#${view}`;
+  const nextHash = '#' + view;
   if (location.hash !== nextHash) history.replaceState(null, '', `${location.pathname}${location.search}${nextHash}`);
   if (view !== 'project' && commenting) setCommenting(false);
   render();
@@ -3254,20 +3253,31 @@ $('#qrBtn').addEventListener('click', async () => {
   $('#qrBtn').setAttribute('aria-expanded', String(open));
   if (!open) return;
   const en = typeof abLang !== 'undefined' && abLang === 'en';
-  if (!IS_PUBLIC_DEMO && view === 'project') {
-    if ($('#qrPop span')) $('#qrPop span').textContent = en ? 'Same Wi-Fi network' : '同一局域网';
-    if ($('#lan')) $('#lan').textContent = `${state.lan}/m`;
-    $('#qr').innerHTML = await (await fetch('/api/qr')).text();
+  $('#qr').replaceChildren();
+  $('#lan').textContent = '';
+  let url;
+  if (IS_PUBLIC_DEMO) {
+    url = getPublicPreviewUrl();
+    $('#qrPop span').textContent = en ? 'Scan with phone camera (4G/5G)' : '手机直接扫码预览（不限局域网）';
   } else {
-    const url = getPublicPreviewUrl();
-    if ($('#qrPop span')) $('#qrPop span').textContent = en ? 'Scan with phone camera (4G/5G)' : '手机直接扫码预览（不限局域网）';
-    if ($('#lan')) $('#lan').textContent = url;
-    try {
-      const QR = await loadQrModule();
-      $('#qr').innerHTML = await QR.toString(url, { type: 'svg', margin: 1, color: { dark: '#111111', light: '#ffffff' } });
-    } catch {
-      $('#qr').innerHTML = `<div style="padding:20px;font-size:12px;color:var(--muted)">QR load failed</div>`;
+    const mobile = state.lan && new URL(state.lan);
+    if (!mobile || mobile.hostname === 'localhost') {
+      $('#qrPop span').textContent = mobile
+        ? (en ? 'No LAN IPv4 address found' : '未检测到局域网 IPv4 地址')
+        : (en ? 'Open the port printed by screenstudio serve --lan' : '请打开 screenstudio serve --lan 输出的工作台端口');
+      return;
     }
+    if (view === 'detail') mobile.searchParams.set('style', detailData.style.id);
+    url = mobile.href;
+    $('#qrPop span').textContent = en ? 'Same Wi-Fi network' : '同一局域网';
+  }
+  $('#lan').textContent = url;
+  try {
+    const QR = await loadQrModule();
+    const svg = await QR.toString(url, { type: 'svg', margin: 4, color: { dark: '#111111', light: '#ffffff' } });
+    if ($('#lan').textContent === url) $('#qr').innerHTML = svg;
+  } catch {
+    $('#qr').textContent = en ? 'QR load failed' : '二维码加载失败';
   }
 });
 $('#lan')?.addEventListener('click', async () => {
@@ -3959,7 +3969,10 @@ load().then(() => {
   const targetStyle = qs.get('style') || (location.hash.startsWith('#style=') ? decodeURIComponent(location.hash.slice(7)) : '');
   const shareTok = qs.get('share') || (location.hash.startsWith('#share=') ? decodeURIComponent(location.hash.slice(7)) : '');
   const projSlug = location.hash.startsWith('#project=') ? decodeURIComponent(location.hash.slice(9)) : '';
-  if (shareTok) {
+  if (location.hash === '#gallery') {
+    view = 'gallery';
+    render();
+  } else if (shareTok) {
     openSharedProject(shareTok);
   } else if (location.hash === '#project' || projSlug || qs.get('view') === 'project') {
     view = 'project';
@@ -3987,7 +4000,7 @@ window.addEventListener('hashchange', () => {
     view = 'project';
     render();
     if (slug && IS_PUBLIC_DEMO && currentUser) fetchCloudProjects(slug);
-  } else if (['#watch', '#fold', '#dashboard', '#web', '#game', '#datascreen', '#motion', '#system'].includes(location.hash)) {
+  } else if (['#gallery', '#watch', '#fold', '#dashboard', '#web', '#game', '#datascreen', '#motion', '#system'].includes(location.hash)) {
     view = location.hash.slice(1);
     render();
     $('#stage')?.scrollTo({ top: 0, left: 0 });

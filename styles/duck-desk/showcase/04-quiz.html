@@ -1,0 +1,29 @@
+<!-- title: 新建测验 -->
+<main class="page dd">
+<header><a href="03-note" class="pair" ><i data-icon="chevron-left"></i>新建测验</a></header>
+<div class="line"><h1><span>我来出题。</span><br>你可别睡。</h1><img alt="" src="/style-assets/duck-desk/school.svg"></div>
+<h3>笔记来源</h3>
+<div class="panel"><a href="03-note" class="line row" ><div class="pair"><i data-icon="book"></i><div>细胞膜与物质运输<small>生物学 · 第 4 周 · 35 秒录音</small></div></div><i data-icon="chevron-right"></i></a></div>
+<form class="stack" action="09-practice">
+<h3>题目数量</h3>
+<div class="choices"><label><input type="radio" name="size" value="0" checked><span>10</span></label><label><input type="radio" name="size" value="1" ><span>5</span></label><label><input type="radio" name="size" value="2" ><span>3</span></label></div>
+<h3>题型</h3>
+<div class="choices"><label><input type="radio" name="kind" value="0" checked><span>混合</span></label><label><input type="radio" name="kind" value="1" ><span>单选</span></label><label><input type="radio" name="kind" value="2" ><span>判断</span></label></div>
+<small><span id="estimate">约 5 分钟</span> · 使用本节笔记的示例题库</small>
+<button type="button" class="action">生成 10 道题目</button>
+</form>
+</main>
+<script src="/style-assets/duck-desk/desk.js"></script>
+<script>
+(()=>{
+const form=document.querySelector('.dd form')
+form.onchange=()=>{
+  document.querySelector('#estimate').textContent='约 '+[5,3,2][form.elements.size.value]+' 分钟'
+  form.querySelector('button').textContent='生成 '+[10,5,3][form.elements.size.value]+' 道题目'
+}
+form.querySelector("button").onclick=e=>{
+  e.preventDefault()
+  location.href=deskLink('09-practice?'+new URLSearchParams(new FormData(form)))
+}
+})()
+</script>

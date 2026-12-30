@@ -138,6 +138,34 @@ export function startServer({ dir: initialDir, port, quiet = false, autoPort = f
   let pollInterval = null;
   const bindHost = undefined; // Dual-stack (::1 + 127.0.0.1 for macOS/Cursor localhost; non-loopback sockets destroyed on TCP connect unless --lan)
   const lanToken = lan ? crypto.randomBytes(16).toString('hex') : '';
+  // Sandboxed frames can omit SameSite cookies. Sign only the referenced
+  // style file or destination page so the frame never receives the workbench LAN token.
+  const signPreviewPath = pathname => crypto.createHmac('sha256', lanToken).update(pathname).digest('hex');
+  function mobilePreview(html) {
+    return inlinePreviewImages(html, project).replace(
+      /(\bsrc\s*=\s*["']|url\(\s*["']?)(\/style-assets\/[\w-]+\/[^"'?#)\s]+)(\??)/gi,
+      (match, prefix, pathname, query) => {
+        const pathUrl = new URL(pathname, 'http://localhost').pathname;
+        if (!pathUrl.startsWith('/style-assets/')) return match;
+        return prefix + pathname + '?asset=' + signPreviewPath(pathUrl) + (query ? '&' : '');
+      },
+    );
+  }
+  function mobileShowcase(html, pageUrl) {
+    const directory = new URL('.', pageUrl);
+    return mobilePreview(html).replace(/(<a\b[^>]*?\s+href\s*=\s*)(["'])([^"']*)\2/gi,
+      (match, prefix, quote, href) => {
+        if (!href || href.startsWith('#')) return match;
+        let target;
+        try { target = new URL(href.replaceAll('&amp;', '&'), pageUrl); } catch { return match; }
+        if (target.origin !== directory.origin || !target.pathname.startsWith(directory.pathname)) return match;
+        const name = target.pathname.slice(directory.pathname.length);
+        if (!name || name.includes('/')) return match;
+        target.searchParams.set('page', signPreviewPath(target.pathname));
+        const link = target.pathname + target.search + target.hash;
+        return prefix + quote + link.replaceAll('&', '&amp;').replaceAll("'", '&#39;') + quote;
+      });
+  }
   const csrfToken = crypto.randomBytes(16).toString('hex');
   const PREVIEW_CSP = "sandbox allow-scripts; default-src 'self' 'unsafe-inline' data: blob: https://fonts.googleapis.com https://fonts.gstatic.com https://cdn.screenstudio.dev; connect-src 'none'";
   const SHELL_CSP = "frame-ancestors 'self' vscode-webview: https://*.vscode-cdn.net";
@@ -261,7 +289,11 @@ export function startServer({ dir: initialDir, port, quiet = false, autoPort = f
       const cookieTok = cookies.sb_lan || '';
       const validQuery = queryTok.length === lanToken.length && crypto.timingSafeEqual(Buffer.from(queryTok), Buffer.from(lanToken));
       const validCookie = cookieTok.length === lanToken.length && crypto.timingSafeEqual(Buffer.from(cookieTok), Buffer.from(lanToken));
-      if (!validQuery && !validCookie) {
+      const signedAsset = req.method === 'GET' && p.startsWith('/style-assets/') &&
+        url.searchParams.get('asset') === signPreviewPath(p);
+      const signedPage = req.method === 'GET' && p.startsWith('/showcase/') &&
+        url.searchParams.get('page') === signPreviewPath(p);
+      if (!validQuery && !validCookie && !signedAsset && !signedPage) {
         return send(res, 403, '局域网预览需要通过工作台二维码扫码授权访问', 'text/plain');
       }
       if (validQuery && !validCookie) {
@@ -531,7 +563,8 @@ ${!screenName && scList.length > 1 ? `\n（该风格共含 ${scList.length} 张�
         const [styleId, name] = p.slice(10).split('/').map(decodeURIComponent);
         const frag = readShowcase(styleId, name);
         if (frag == null) return send(res, 404, 'not found', 'text/plain');
-        return send(res, 200, renderScreen({ styleId, fragment: frag, interactive: false }), 'text/html', {
+        const html = renderScreen({ styleId, fragment: frag, interactive: false });
+        return send(res, 200, isLoopback ? html : mobileShowcase(html, url), 'text/html', {
           'content-security-policy': PREVIEW_CSP,
         });
       }
@@ -572,7 +605,7 @@ ${!screenName && scList.length > 1 ? `\n（该风格共含 ${scList.length} 张�
         if (frag == null) return send(res, 404, 'not found', 'text/plain');
         const styleId = url.searchParams.get('style') || project.state.style;
         const html = renderScreen({ styleId, fragment: frag, interactive: url.searchParams.has('edit'), project });
-        return send(res, 200, isLoopback ? html : inlinePreviewImages(html, project), 'text/html', {
+        return send(res, 200, isLoopback ? html : mobilePreview(html), 'text/html', {
           'content-security-policy': PREVIEW_CSP,
         });
       }

@@ -1,0 +1,54 @@
+<!-- title: 随堂答题 -->
+<main class="page dd">
+<header><a href="04-quiz" class="pair" ><i data-icon="chevron-left"></i>随堂测验</a></header>
+<progress aria-label="答题进度" max="10" value="1"></progress>
+<div class="line"><b id="step">第 1 题</b><img alt="" src="/style-assets/duck-desk/write.svg"></div>
+<h2 id="question" aria-live="polite">细胞膜有什么特点？</h2>
+<div class="stack" id="answers"></div>
+<output aria-live="polite"></output>
+<button class="action" disabled id="next">下一题</button>
+</main>
+<script src="/style-assets/duck-desk/desk.js"></script>
+<script src="/style-assets/duck-desk/questions.js"></script>
+<script>
+(()=>{
+const errors=[]
+const kind=Number(params.get('kind'))
+const get=s=>document.querySelector('.dd '+s),next=get('#next')
+let index=0
+function show(){
+  const [q,a,b]=bank[deck[index]],tf=kind===2||(!kind&&index%2===1),flip=[1,3,4,7,9].includes(deck[index])
+  const choices=tf?['正确','错误']:flip?[b,a]:[a,b]
+  get('progress').max=total
+  get('progress').value=index+1
+  get('#step').textContent=(tf?'判断':'单选')+' · '+(index+1)+' / '+total
+  get('#question').textContent=q+(tf?' 有同学回答「'+(flip?b:a)+'」，对吗？':'')
+  get('output').textContent=''
+  next.disabled=true
+  next.textContent=index+1===total?'查看结果':'下一题'
+  const group=get('#answers')
+  group.replaceChildren()
+  choices.forEach((text,i)=>{
+    const button=document.createElement('button')
+    button.textContent=(i?'B　':'A　')+text
+    button.onclick=()=>{
+      const right=i===Number(flip)
+      if(!right) errors.push(deck[index])
+      group.children[Number(flip)].classList.add('right')
+      button.classList.add('picked')
+      for(const item of group.children)item.disabled=true
+      get('output').textContent=(right?'答对了。':'正确答案是「'+a+'」。')+explanations[deck[index]]
+      get('output').className=right?'good':'miss'
+      next.disabled=false
+    }
+    group.append(button)
+  })
+}
+next.onclick=()=>{
+  if(++index<total){show();get('#answers button').focus();return}
+  params.set('miss',errors.join(','))
+  location.href='10-result?'+params
+}
+show()
+})()
+</script>
