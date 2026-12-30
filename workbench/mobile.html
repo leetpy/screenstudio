@@ -8,18 +8,33 @@
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%;background:#000;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
-  .track{display:flex;height:100svh;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .track{display:flex;height:100vh;height:100dvh;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
   .track::-webkit-scrollbar{display:none}
-  .s{flex:none;width:100vw;height:100svh;scroll-snap-align:start}
+  .s{flex:none;width:100vw;height:100vh;height:100dvh;scroll-snap-align:start}
   .s iframe{display:block;width:100%;height:100%;border:0;background:#fff}
   .meta{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 6px);transform:translateX(-50%);z-index:5;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-variant-numeric:tabular-nums;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);pointer-events:none;transition:opacity .4s}
   .meta.is-hide{opacity:0}
-  .none{display:grid;place-items:center;height:100svh;color:#aaa;font-size:14px}
+  .none{display:grid;place-items:center;height:100vh;height:100dvh;color:#aaa;font-size:14px}
+  #fullscreen{position:fixed;right:calc(env(safe-area-inset-right,0px) + 10px);bottom:calc(env(safe-area-inset-bottom,0px) + 10px);min-width:48px;height:44px;padding:0 12px;border:0;border-radius:24px;background:#000b;color:white;font-size:13px}
+  #fullscreen[aria-pressed="true"]{opacity:.55}
+  .meta{max-width:calc(100vw - 184px);text-align:center;overflow-wrap:anywhere}
+  .nav{position:fixed;top:50%;transform:translateY(-50%);width:44px;height:48px;border:0;background:transparent;color:white;touch-action:manipulation}
+  .nav svg{display:block;margin:auto;width:34px;height:34px;padding:6px;border-radius:50%;background:rgba(0,0,0,.55);box-shadow:0 1px 5px #0002}
+  .nav:active svg{background:#000b}
+  #prev{left:env(safe-area-inset-left,0px)}
+  #next{right:env(safe-area-inset-right,0px)}
 </style>
 </head>
 <body>
 <div class="track" id="track"></div>
 <div class="meta" id="meta"></div>
+<button class="nav" id="prev" type="button" aria-label="上一张" hidden>
+  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+</button>
+<button class="nav" id="next" type="button" aria-label="下一张" hidden>
+  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+</button>
+<button id="fullscreen" type="button" aria-pressed="false">全屏</button>
 <script>
   if (location.search.includes('t=')) {
     try { history.replaceState({}, '', location.pathname); } catch (_) {}
@@ -27,6 +42,27 @@
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const track = document.getElementById('track'), meta = document.getElementById('meta');
   let screens = [], hideTimer = 0;
+  const button = document.getElementById('fullscreen');
+  const root = document.documentElement;
+  const request = root.requestFullscreen || root.webkitRequestFullscreen;
+  const exit = document.exitFullscreen || document.webkitExitFullscreen;
+  const isFull = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+  function syncFullscreen() {
+    const active = isFull();
+    button.textContent = active ? '退出全屏' : '全屏';
+    button.setAttribute('aria-pressed', String(active));
+  }
+  document.addEventListener('fullscreenchange', syncFullscreen);
+  document.addEventListener('webkitfullscreenchange', syncFullscreen);
+  button.addEventListener('click', async () => {
+    try {
+      if (isFull()) await exit.call(document);
+      else if (request && exit) await request.call(root);
+      else showMeta('当前浏览器不支持网页全屏');
+    } catch {
+      showMeta('无法切换全屏，请检查浏览器设置');
+    }
+  });
   async function load() {
     const st = await (await fetch('/api/state')).json();
     screens = Array.isArray(st.screens) ? st.screens : [];
@@ -37,10 +73,28 @@
     track.scrollLeft = keep;
     update();
   }
+  const prev = document.getElementById('prev'), next = document.getElementById('next');
+  function currentIndex() {
+    return Math.max(0, Math.min(screens.length - 1, Math.round(track.scrollLeft / track.clientWidth)));
+  }
+  function move(step) {
+    track.scrollTo({
+      left: (currentIndex() + step) * track.clientWidth,
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+    });
+  }
+  prev.onclick = () => move(-1);
+  next.onclick = () => move(1);
+  window.addEventListener('resize', update);
   function update() {
+    const i = currentIndex();
+    prev.hidden = i === 0;
+    next.hidden = i >= screens.length - 1;
     if (!screens.length) return;
-    const i = Math.round(track.scrollLeft / innerWidth);
-    meta.textContent = `${i + 1} / ${screens.length} · ${screens[i]?.title || ''}`;
+    showMeta(`${i + 1} / ${screens.length} · ${screens[i]?.title || ''}`);
+  }
+  function showMeta(message) {
+    meta.textContent = message;
     meta.classList.remove('is-hide');
     clearTimeout(hideTimer);
     hideTimer = setTimeout(() => meta.classList.add('is-hide'), 1800);

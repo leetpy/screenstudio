@@ -100,6 +100,33 @@ function resolveContainedAsset(baseDir, relPath) {
   }
 }
 
+// Sandboxed frames cannot rely on the LAN session cookie for image requests.
+function inlinePreviewImages(html, project) {
+  let remaining = 16 * 1024 * 1024;
+  const images = new Map();
+  return html.replace(/(\bsrc\s*=\s*["']|url\(\s*["']?)\/(?:design\/)?assets\/([^"'?#)]+)(?:\?[^"'#)]*)?(?=["'#)])/gi, (match, prefix, raw) => {
+    try {
+      const rel = decodeURIComponent(raw);
+      if (rel.split(/[\\/]/).includes('..')) return match;
+      if (!images.has(rel)) {
+        const file = resolveContainedAsset(path.join(project.dir, 'assets'), rel) ||
+          resolveContainedAsset(path.join(project.metaDir, 'assets'), rel);
+        if (!file) return match;
+        const mime = TYPES[path.extname(file).toLowerCase()];
+        if (!mime?.startsWith('image/') || fs.statSync(file).size > remaining) return match;
+        const bytes = fs.readFileSync(file);
+        images.set(rel, { size: bytes.length, uri: `data:${mime};base64,${bytes.toString('base64')}` });
+      }
+      const image = images.get(rel);
+      if (image.size > remaining) return match;
+      remaining -= image.size;
+      return prefix + image.uri;
+    } catch {
+      return match;
+    }
+  });
+}
+
 export function startServer({ dir: initialDir, port, quiet = false, autoPort = false, lan = false, onReady = null }) {
   let curDir = assertSafeProjectDir(initialDir);
   registerProjectDir(curDir, { setActive: true });
@@ -544,7 +571,8 @@ ${!screenName && scList.length > 1 ? `\n（该风格共含 ${scList.length} 张�
         const frag = project.readScreen(decodeURIComponent(p.slice(8)));
         if (frag == null) return send(res, 404, 'not found', 'text/plain');
         const styleId = url.searchParams.get('style') || project.state.style;
-        return send(res, 200, renderScreen({ styleId, fragment: frag, interactive: url.searchParams.has('edit'), project }), 'text/html', {
+        const html = renderScreen({ styleId, fragment: frag, interactive: url.searchParams.has('edit'), project });
+        return send(res, 200, isLoopback ? html : inlinePreviewImages(html, project), 'text/html', {
           'content-security-policy': PREVIEW_CSP,
         });
       }
