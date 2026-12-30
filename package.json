@@ -1,0 +1,100 @@
+{
+  "name": "screenstudio",
+  "version": "0.2.8",
+  "description": "Mobile UI style library & MCP visual design workbench for AI coding agents (Claude Code, Cursor, Codex, Antigravity).",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://screenstudio.dev",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "mcp-apps",
+    "ui-design",
+    "mobile-ui",
+    "design-system",
+    "ai-agent",
+    "claude-code",
+    "cursor",
+    "codex",
+    "antigravity"
+  ],
+  "bin": {
+    "screenstudio": "bin/appbench.js",
+    "appbench": "bin/appbench.js"
+  },
+  "files": [
+    "bin/",
+    "src/cdn.js",
+    "src/cloud-sync.js",
+    "src/icons.js",
+    "src/mcp.js",
+    "src/motions.js",
+    "src/project.js",
+    "src/render.js",
+    "src/server.js",
+    "src/setup.js",
+    "src/postinstall.js",
+    "workbench/",
+    "docs/components.md",
+    "docs/rules.md",
+    "dist-mcp-app/",
+    "previews-free/",
+    "styles/_base.css",
+    "styles/calm/",
+    "styles/waylight/",
+    "styles/hera/",
+    "styles/bento/",
+    "styles/studio/",
+    "styles/receipt/",
+    "styles/editorial/",
+    "styles/soft/",
+    "styles/matcha/",
+    "styles/paper/",
+    "styles/aurora/",
+    "styles/optics/",
+    "styles/porcelain/",
+    "styles/doodle/",
+    "styles/fintech/",
+    "styles/pastelblock/",
+    "styles/neumorph/",
+    "styles/volt/",
+    "styles/pureai/",
+    "styles/gamify/",
+    "styles/citrus/",
+    "styles/crystal/",
+    "styles/sunny/",
+    "styles/limeclub/",
+    "styles/watch-focus/",
+    "styles/watch-summit/",
+    "styles/saas-relaydesk/",
+    "styles/saas-studioform/",
+    "styles/web-krono/",
+    "styles/fold-fridge-duo/",
+    "styles/fold-kaxia-duo/"
+  ],
+  "scripts": {
+    "serve": "node bin/appbench.js serve",
+    "mcp": "node bin/appbench.js mcp",
+    "build-mcp-app": "node src/mcp-app/build.js",
+    "postinstall": "node src/postinstall.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "2.0.4",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "qrcode": "1.5.4",
+    "zod": "4.6.7"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xintu1314/screenstudio.git"
+  },
+  "bugs": {
+    "url": "https://github.com/xintu1314/screenstudio/issues"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

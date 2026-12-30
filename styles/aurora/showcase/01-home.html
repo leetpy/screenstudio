@@ -1,0 +1,120 @@
+<!-- title: 今夜好眠 -->
+<style>
+  .au-hero-card { overflow: hidden; display: flex; flex-direction: column; border-radius: 24px; }
+  .au-hero-photo { position: relative; height: 184px; overflow: hidden; }
+  .au-hero-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .au-hero-photo::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 42px; background: linear-gradient(180deg, rgba(246,249,255,0) 0%, rgba(246,249,255,0.88) 100%); }
+  .au-hero-body { padding: 6px 16px 14px; display: flex; flex-direction: column; gap: 10px; }
+  .au-hero-wake { display: flex; align-items: center; justify-content: space-between; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink); font-weight: 500; }
+  .au-week-sec { padding: 12px 14px 11px; }
+  .au-week-grid { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; margin-top: 9px; }
+  .au-day-col { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+  .au-day-lbl { font-size: 11px; color: var(--muted); }
+  .au-day-num { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 12.5px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .au-day-num.is-on { background: #14254a; color: #fff; box-shadow: 0 4px 12px rgba(20,37,74,0.34); }
+  .au-day-dot { width: 3.5px; height: 3.5px; border-radius: 50%; background: #5580f2; }
+  .au-voice-row { padding: 12px 15px; display: flex; align-items: center; justify-content: space-between; }
+  .au-voice-badge { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #5c87fa 0%, #3e6ae8 100%); color: #fff; display: grid; place-items: center; box-shadow: 0 6px 14px -3px rgba(62,106,232,0.48); }
+  .au-dual-card { padding: 13px 16px; display: grid; grid-template-columns: 1fr 1px 1fr; align-items: center; gap: 12px; }
+  .au-dual-sep { height: 28px; background: var(--line); }
+  .au-dual-item { display: flex; align-items: center; gap: 10px; }
+</style>
+
+<main class="au-page">
+  <section class="au-hd">
+    <div>
+      <h1 class="au-hd-title">今夜好眠</h1>
+      <div class="au-hd-sub">11月21日 · 周五</div>
+    </div>
+    <div class="au-dark-pill" style="padding:6px 13px;font-size:12px;font-weight:500;">准备度 86%</div>
+  </section>
+
+  <section class="au-glass-strong au-hero-card">
+    <div class="au-hero-photo">
+      <img src="/style-assets/aurora/rain-cabin.png" alt="雨夜与壁炉" />
+    </div>
+    <div class="au-hero-body">
+      <div>
+        <div style="font-size:20px;font-weight:700;letter-spacing:-0.02em;color:var(--ink);">雨夜与壁炉</div>
+        <div style="font-size:12.5px;color:var(--ink-2);margin-top:2px;">雨声 · 木柴 · 松风</div>
+        <div style="font-size:11.5px;color:var(--muted);margin-top:3px;">45 分钟 · 渐弱结束</div>
+      </div>
+      <div class="au-btn-navy">开始助眠</div>
+      <div class="au-hero-wake">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1B305E" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v4M4.93 10.93l2.83 2.83M2 18h20M19.07 10.93l-2.83 2.83M8 18a4 4 0 0 1 8 0"/></svg>
+          <span>明早 07:15 唤醒</span>
+        </div>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#75849F" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="au-glass au-week-sec">
+    <div style="display:flex;align-items:center;justify-content:space-between;">
+      <span style="font-size:14.5px;font-weight:700;color:var(--ink);">本周节律</span>
+      <span style="font-size:11.5px;color:var(--muted);">11月18–24日</span>
+    </div>
+    <div class="au-week-grid">
+      <div class="au-day-col"><span class="au-day-lbl">周一</span><span class="au-day-num">18</span><span class="au-day-dot"></span></div>
+      <div class="au-day-col"><span class="au-day-lbl">周二</span><span class="au-day-num">19</span><span class="au-day-dot"></span></div>
+      <div class="au-day-col"><span class="au-day-lbl">周三</span><span class="au-day-num is-on">20</span><span class="au-day-dot"></span></div>
+      <div class="au-day-col"><span class="au-day-lbl">周四</span><span class="au-day-num">21</span><span class="au-day-dot"></span></div>
+      <div class="au-day-col"><span class="au-day-lbl">周五</span><span class="au-day-num">22</span><span class="au-day-dot"></span></div>
+      <div class="au-day-col"><span class="au-day-lbl">周六</span><span class="au-day-num">23</span><span class="au-day-dot"></span></div>
+      <div class="au-day-col"><span class="au-day-lbl">周日</span><span class="au-day-num">24</span><span class="au-day-dot"></span></div>
+    </div>
+  </section>
+
+  <section class="au-glass au-voice-row">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <div class="au-voice-badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"/></svg>
+      </div>
+      <div>
+        <div style="font-size:13.5px;font-weight:600;color:var(--ink);">语音定制声景</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:2px;">说出你想听的声音</div>
+      </div>
+    </div>
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#4672F0" stroke-width="1.9" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4"/></svg>
+  </section>
+
+  <section class="au-glass au-dual-card">
+    <div class="au-dual-item">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#4B5B78" stroke-width="1.8" stroke-linecap="round"><path d="M2 18V7M2 14h20v4M2 11h10a4 4 0 0 1 4 4v3"/><circle cx="6.5" cy="9" r="1.5"/></svg>
+      <div>
+        <div style="font-size:11px;color:var(--muted);">昨晚深睡</div>
+        <div style="font-size:14px;font-weight:700;color:var(--ink);margin-top:1px;">2小时14分</div>
+      </div>
+    </div>
+    <div class="au-dual-sep"></div>
+    <div class="au-dual-item">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#4B5B78" stroke-width="1.8" stroke-linecap="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+      <div>
+        <div style="font-size:11px;color:var(--muted);">静息心率</div>
+        <div style="font-size:14px;font-weight:700;color:var(--ink);margin-top:1px;">54 bpm</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="au-tabbar-wrap">
+  <nav class="au-tabbar">
+    <div class="au-tab is-on">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      <span>今夜</span>
+    </div>
+    <div class="au-tab">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
+      <span>声景</span>
+    </div>
+    <div class="au-tab">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+      <span>报告</span>
+    </div>
+    <div class="au-tab">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg>
+      <span>唤醒</span>
+    </div>
+  </nav>
+</div>

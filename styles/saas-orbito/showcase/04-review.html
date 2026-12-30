@@ -1,0 +1,74 @@
+<!-- title: 交付验收 -->
+<div class="ob-app">
+  <aside>
+    <h2><span class="ob-av ob-c4"><svg width="24" height="24" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="var(--ob-orange)"/></svg></span>Orbito</h2><small>工作空间</small>
+    <a href="/showcase/saas-orbito/01-overview"><span class="ob-av ob-c2"><i data-icon="grid"></i></span>我的项目 <span class="ob-tag">1</span></a>
+    <a href="/showcase/saas-orbito/03-calendar"><span class="ob-av ob-c1"><i data-icon="calendar"></i></span>团队协作</a><small>星屿项目</small>
+    <nav>
+      <a href="/showcase/saas-orbito/01-overview" ><i data-icon="home"></i>项目总览</a>
+      <a href="/showcase/saas-orbito/02-board" ><i data-icon="list"></i>任务看板<span class="ob-tag">8</span></a>
+      <a href="/showcase/saas-orbito/03-calendar" ><i data-icon="calendar"></i>团队日程</a>
+      <a href="/showcase/saas-orbito/04-review" aria-current="page"><i data-icon="shield"></i>交付验收</a>
+    </nav><small>项目小组</small>
+    <div class="ob-team"><i data-icon="user"></i>原型设计<span class="ob-av ob-c0"></span>
+    </div>
+    <div class="ob-team"><i data-icon="user"></i>线框设计<span class="ob-av ob-c1"></span>
+    </div>
+    <div class="ob-team"><i data-icon="user"></i>品牌设计<span class="ob-av ob-c2"></span>
+    </div>
+    <div class="ob-team"><i data-icon="user"></i>界面设计<span class="ob-av ob-c3"></span>
+    </div>
+    <div class="ob-note"><span class="ob-tag">SPRINT 12</span>
+      <h3>距离发布还有 5 天</h3>
+      <a class="ob-btn" href="/showcase/saas-orbito/03-calendar">查看日程 <i data-icon="arrow-right"></i></a>
+    </div>
+  </aside>
+  <main>
+    <header><span class="ob-av ob-c2">林</span>
+      <div class="ob-grow"><b>你好，林夏</b><small>lin@orbito.example</small>
+      </div>
+      <a class="ob-btn" href="/showcase/saas-orbito/02-board"><i data-icon="search"></i> 搜索任务</a>
+      <a class="ob-btn" href="/showcase/saas-orbito/03-calendar"><i data-icon="bell"></i> 日程</a>
+    </header>
+    <div class="ob-content">
+      <section class="ob-card">
+        <div class="ob-row"><span class="ob-av ob-c4">S</span>
+          <div class="ob-grow">
+            <h1>星屿品牌升级</h1><small>Q4 · 第 12 轮迭代 / 交付验收</small>
+          </div>
+          <a class="ob-btn" href="/showcase/saas-orbito/02-board"><i data-icon="list"></i> 任务看板</a>
+        </div>
+        <div class="ob-status"><span class="ob-tag">私密项目</span><span class="ob-tag">发布 · 12 月 26 日</span><span>迭代第 11 / 16 天</span>
+          <div class="ob-track">
+            <div style="width:69%">
+            </div>
+          </div><span>● 已同步</span>
+          <div><span class="ob-av ob-c0">林</span><span class="ob-av ob-c1">陈</span><span class="ob-av ob-c2">苏</span><span class="ob-av ob-c3">周</span>
+          </div>
+        </div>
+      </section>
+      <section class="ob-card">
+        <div class="ob-row"><span class="ob-av ob-c0"><i data-icon="shield"></i></span>
+          <div class="ob-grow">
+            <h2>星屿品牌手册 v2.4</h2><small>苏晴 · 品牌设计 · 12 月 21 日</small>
+          </div>
+        </div>
+        <form onclick="if(event.target.tagName!=='BUTTON')return;event.preventDefault();if(!this.reportValidity())return;this.querySelector('button').textContent='已通过验收';this.querySelectorAll('input,button').forEach(x=>x.disabled=true)">
+          <label class="ob-item">
+            <input type="checkbox" required> 标志规范与最小留白
+          </label>
+          <label class="ob-item">
+            <input type="checkbox" required> 色值与深色背景对比度
+          </label>
+          <label class="ob-item">
+            <input type="checkbox" required> 中英文字体授权
+          </label>
+          <label class="ob-item">
+            <input type="checkbox" required> 交付文件与版本号
+          </label>
+          <button type="button" class="ob-btn">确认验收</button>
+        </form>
+      </section>
+    </div>
+  </main>
+</div>

@@ -1,0 +1,11 @@
+{
+  "name":"暮雾批发",
+  "en":"Mist POS",
+  "category":"商业",
+  "scene":"服装批发 · 发货、选品与经营分析",
+  "summary":"灰蓝渐变至灰紫，透明服装人像、柔白曲线与墨黑操作键。",
+  "swatch":["#697A91","#907A95","#FFFFFF","#19191B"],
+  "swatches":["#697A91","#907A95","#FFFFFF","#19191B"],
+  "platform":"mobile",
+  "order":80
+}

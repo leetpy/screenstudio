@@ -1,0 +1,13 @@
+{
+  "name": "候选人名册 · Roster",
+  "en": "Roster",
+  "category": "极简",
+  "platform": "dashboard",
+  "scene": "团队招聘 · 筛选、面试与录用",
+  "summary": "白底分组侧栏、石墨灰分段进度与鼠尾草绿录用标记。",
+  "tagline": "在同一侧栏追踪职位进度与今日日程，串联候选人筛选、面试评分与录用审批。",
+  "swatch": ["#FFFFFF","#EBEBE9","#718C7F","#191A1D"],
+  "swatches": ["#FFFFFF","#EBEBE9","#718C7F","#191A1D"],
+  "tags": ["招聘","SaaS 后台","菜单状态"],
+  "cover": "01-candidates"
+}

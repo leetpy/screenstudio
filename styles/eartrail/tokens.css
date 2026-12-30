@@ -1,0 +1,53 @@
+:root {
+  --bg:#fff; --surface:#fff; --surface-2:#f2f3f4; --line:#eceeef;
+  --ink:#111515; --muted:#63686b; --accent:#111515; --accent-ink:white;
+  --forest:#105447; --sun:#ffdc78; --pond:#90dafa; --lime:#c6f552;
+  --accent-soft:var(--lime); --pad:18px; --radius:29px; --shadow:none;
+  --section-gap:14px; --btn-radius:999px; --heading-weight:700;
+  --font:var(--font-ui); --icon-stroke:1.9;
+}
+.page.trail {line-height:1.25;padding-bottom:18px}
+.trail header,.trail footer,.trail nav,.trail aside,.trail h2,.trail b,.trail button {display:flex;align-items:center;gap:8px}
+.trail header,.trail h2,.trail aside {justify-content:space-between}
+.trail header {font-weight:700;font-size:18px}
+.trail b {font-size:26px}
+.trail button,.trail .cta,.trail nav {justify-content:center;border-radius:var(--btn-radius);font-weight:700}
+.trail header button,.trail article button,.trail b span {width:41px;height:41px;background:var(--surface-2)}
+.trail b span {background:var(--lime);border-radius:50%;display:grid;place-items:center}
+.trail header img {width:43px;border-radius:13px;background:coral}
+.trail h1 {font-size:clamp(27px,8.4vw,36px);letter-spacing:-.035em}
+.trail article,.trail figure {border-radius:var(--radius);position:relative;overflow:hidden;margin:0}
+.trail article {padding:17px 19px;flex:1;min-height:155px;font-size:16px}
+.trail article img {position:absolute;width:58%;height:100%;right:0;bottom:0;object-fit:contain;object-position:right bottom}
+.trail article button {position:absolute;bottom:15px;background:#fffffff0;color:var(--ink)}
+.trail strong {font-size:22px;display:block;margin-bottom:4px}
+.trail .sun {background:var(--sun)}
+.trail .pond {background:var(--pond)}
+.trail .night {background:var(--forest);color:white}
+.trail .grass {background:var(--lime)}
+.trail nav {gap:0;margin-top:7px}
+.trail nav button {padding:14px 13px;font-size:14px}
+.trail .active,.trail .cta {background:var(--accent);color:white}
+.trail .cta {min-height:56px;position:relative;font-size:17px}
+.trail .cta .up {position:absolute;right:20px}
+.trail .up {display:flex;transform:rotate(-45deg)}
+.trail figure {flex:1;min-height:245px}
+.trail figure img {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom}
+.trail .poster {min-height:360px;padding:16px 19px}
+.trail .poster img {top:auto;height:76%}
+.trail .poster strong {font-size:29px}
+.trail h2 {font-size:24px;letter-spacing:-.02em}
+.trail time,.trail small {color:var(--muted);font-size:15px}
+.trail p {font-size:17px;line-height:1.45;max-width:32ch;margin-bottom:5px}
+.trail aside {padding:9px 13px;background:var(--surface-2);border-radius:20px}
+.trail aside button {background:white;padding:12px 21px}
+.trail aside img {width:55px;border-radius:14px}
+.trail aside div {flex:1;font-weight:700}
+.trail small {display:block;font-weight:400;margin-top:4px;font-size:13px}
+.trail section {color:var(--forest);font-weight:700;font-size:13px;margin-top:6px}
+.trail section h1 {color:var(--ink);font-size:36px;margin-top:5px}
+.trail footer {gap:5px;margin:5px 0}
+.trail footer span {height:5px;flex:1;border-radius:5px;background:var(--surface-2)}
+.trail footer .done,.trail .wave i {background:var(--forest)}
+.trail .wave {display:flex;align-items:center;justify-content:space-evenly;height:75px}
+.trail .wave i {width:4px;border-radius:4px}

@@ -1,0 +1,24 @@
+{
+  "id": "saas-havendesk",
+  "name": "蓝湾物管 · HavenDesk",
+  "en": "HavenDesk Property Dashboard",
+  "platform": "dashboard",
+  "category": "商业",
+  "tier": "free",
+  "order": 52,
+  "cover": "01-overview",
+  "tagline": "深海蓝导航与亮蓝图表，串联物业概览、租金收入、维修工单与住户管理。",
+  "scene": "物业管理 SaaS · 4 屏",
+  "swatches": [
+    "#172641",
+    "#286AFF",
+    "#F5F7FC",
+    "#09855C"
+  ],
+  "tags": [
+    "SaaS 后台",
+    "物业管理",
+    "租赁",
+    "数据可视化"
+  ]
+}

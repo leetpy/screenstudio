@@ -1,0 +1,203 @@
+/* Frosted Pocket · 磨砂收纳（灵感剪藏 · 贴纸收纳匣 · Native ScreenStudio Shell） */
+:root {
+  --bg: #f6f6f7;
+  --surface: #ffffff;
+  --surface-2: #f0f1f4;
+  --ink: #1b1d22;
+  --ink-2: #4f5561;
+  --muted: #888f9c;
+  --line: rgba(24, 28, 36, 0.075);
+  --accent: #1b1d22;
+  --accent-ink: #ffffff;
+  --pad: 16px;
+  --radius: 22px;
+  --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Inter', sans-serif;
+  --font-heading: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Inter', sans-serif;
+}
+
+.screen {
+  background: linear-gradient(180deg, #FBF9FA 0%, #F2EFF3 100%) !important;
+  color: var(--ink) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.statusbar {
+  color: #1b1d22 !important;
+  background: transparent !important;
+}
+
+.fp-page {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 4px 16px 84px;
+  gap: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ============ Header & Pills ============ */
+.fp-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 2px 0;
+  flex: none;
+}
+.fp-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  line-height: 1.15;
+}
+.fp-ic-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid rgba(24, 28, 36, 0.06);
+  box-shadow: 0 3px 10px -4px rgba(18, 22, 32, 0.08);
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+}
+.fp-pill-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.fp-pill {
+  height: 30px;
+  padding: 0 13px;
+  border-radius: 99px;
+  background: #eceef2;
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+.fp-pill.is-on {
+  background: #1b1d22;
+  color: #ffffff;
+}
+
+/* ============ Frosted Acrylic Pocket Sleeve ============ */
+.fp-pocket-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.fp-sleeve {
+  position: relative;
+  z-index: 4;
+  border-radius: 22px;
+  backdrop-filter: blur(20px) saturate(1.45);
+  -webkit-backdrop-filter: blur(20px) saturate(1.45);
+  border: 1.2px solid rgba(255, 255, 255, 0.96);
+  box-shadow:
+    0 14px 28px -12px rgba(18, 24, 38, 0.22),
+    0 2px 6px -1px rgba(18, 24, 38, 0.08),
+    inset 0 2px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -2px 6px rgba(24, 30, 44, 0.06);
+}
+.fp-sleeve-warm {
+  background: linear-gradient(165deg, rgba(255, 247, 224, 0.84) 0%, rgba(245, 228, 178, 0.76) 100%);
+}
+.fp-sleeve-blue {
+  background: linear-gradient(165deg, rgba(235, 243, 255, 0.84) 0%, rgba(206, 223, 252, 0.74) 100%);
+}
+.fp-sleeve-rose {
+  background: linear-gradient(165deg, rgba(254, 240, 237, 0.84) 0%, rgba(242, 218, 212, 0.74) 100%);
+}
+.fp-sleeve-sand {
+  background: linear-gradient(165deg, rgba(252, 246, 232, 0.84) 0%, rgba(236, 226, 200, 0.76) 100%);
+}
+.fp-sleeve-silver {
+  background: linear-gradient(165deg, rgba(248, 250, 253, 0.86) 0%, rgba(224, 229, 238, 0.76) 100%);
+}
+
+/* Die-cut White-border Sticker */
+.fp-sticker {
+  position: absolute;
+  right: 10px;
+  bottom: 9px;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 2px solid #ffffff;
+  box-shadow: 0 4px 10px -2px rgba(20, 24, 34, 0.18);
+  display: grid;
+  place-items: center;
+  z-index: 6;
+}
+
+/* ============ White Surface Card ============ */
+.fp-card {
+  background: #ffffff;
+  border-radius: 20px;
+  border: 1px solid rgba(24, 28, 36, 0.06);
+  box-shadow: 0 6px 18px -10px rgba(20, 24, 34, 0.08);
+}
+
+/* ============ Bottom Floating Liquid Glass Nav + Dark Plus FAB ============ */
+.fp-nav-wrap {
+  position: fixed;
+  left: 14px;
+  right: 14px;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 30;
+}
+.fp-nav {
+  flex: 1;
+  height: 54px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.94);
+  box-shadow: 0 10px 26px -10px rgba(20, 24, 34, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  padding: 5px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+}
+.fp-tab {
+  height: 44px;
+  border-radius: 99px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.fp-tab.is-on {
+  background: #ffffff;
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 3px 10px -3px rgba(20, 24, 34, 0.12);
+}
+.fp-fab {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #1b1d22;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 22px -6px rgba(20, 24, 34, 0.42);
+  flex: none;
+}

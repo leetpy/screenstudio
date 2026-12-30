@@ -1,0 +1,28 @@
+{
+  "name": "漫游手记",
+  "en": "Roamlet",
+  "category": "生活",
+  "scene": "旅行记录 · 行程与相册",
+  "summary": "奶油白相纸、粉彩文件夹与贴纸地图，将假期整理成一本随身手记。",
+  "swatch": [
+    "#FFF9F6",
+    "#30272A",
+    "#FFE7DA",
+    "#EEF0D0",
+    "#F3E6F7"
+  ],
+  "swatches": [
+    "#FFF9F6",
+    "#30272A",
+    "#FFE7DA",
+    "#EEF0D0",
+    "#F3E6F7"
+  ],
+  "platform": "mobile",
+  "order": 81,
+  "tags": [
+    "旅行",
+    "相册",
+    "手记"
+  ]
+}

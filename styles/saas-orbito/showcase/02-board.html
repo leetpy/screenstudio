@@ -1,0 +1,136 @@
+<!-- title: 任务看板 -->
+<div class="ob-app">
+  <aside>
+    <h2><span class="ob-av ob-c4"><svg width="24" height="24" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="var(--ob-orange)"/></svg></span>Orbito</h2><small>工作空间</small>
+    <a href="/showcase/saas-orbito/01-overview"><span class="ob-av ob-c2"><i data-icon="grid"></i></span>我的项目 <span class="ob-tag">1</span></a>
+    <a href="/showcase/saas-orbito/03-calendar"><span class="ob-av ob-c1"><i data-icon="calendar"></i></span>团队协作</a><small>星屿项目</small>
+    <nav>
+      <a href="/showcase/saas-orbito/01-overview" ><i data-icon="home"></i>项目总览</a>
+      <a href="/showcase/saas-orbito/02-board" aria-current="page"><i data-icon="list"></i>任务看板<span class="ob-tag">8</span></a>
+      <a href="/showcase/saas-orbito/03-calendar" ><i data-icon="calendar"></i>团队日程</a>
+      <a href="/showcase/saas-orbito/04-review" ><i data-icon="shield"></i>交付验收</a>
+    </nav><small>项目小组</small>
+    <div class="ob-team"><i data-icon="user"></i>原型设计<span class="ob-av ob-c0"></span>
+    </div>
+    <div class="ob-team"><i data-icon="user"></i>线框设计<span class="ob-av ob-c1"></span>
+    </div>
+    <div class="ob-team"><i data-icon="user"></i>品牌设计<span class="ob-av ob-c2"></span>
+    </div>
+    <div class="ob-team"><i data-icon="user"></i>界面设计<span class="ob-av ob-c3"></span>
+    </div>
+    <div class="ob-note"><span class="ob-tag">SPRINT 12</span>
+      <h3>距离发布还有 5 天</h3>
+      <a class="ob-btn" href="/showcase/saas-orbito/03-calendar">查看日程 <i data-icon="arrow-right"></i></a>
+    </div>
+  </aside>
+  <main>
+    <header><span class="ob-av ob-c2">林</span>
+      <div class="ob-grow"><b>你好，林夏</b><small>lin@orbito.example</small>
+      </div>
+      <a class="ob-btn" href="/showcase/saas-orbito/02-board"><i data-icon="search"></i> 搜索任务</a>
+      <a class="ob-btn" href="/showcase/saas-orbito/03-calendar"><i data-icon="bell"></i> 日程</a>
+    </header>
+    <div class="ob-content">
+      <section class="ob-card">
+        <div class="ob-row"><span class="ob-av ob-c4">S</span>
+          <div class="ob-grow">
+            <h1>星屿品牌升级</h1><small>Q4 · 第 12 轮迭代 / 任务看板</small>
+          </div>
+          <button type="button" class="ob-btn" onclick="document.querySelector('.ob-app dialog').showModal()">＋ 新建任务</button>
+        </div>
+        <div class="ob-status"><span class="ob-tag">私密项目</span><span class="ob-tag">发布 · 12 月 26 日</span><span>迭代第 11 / 16 天</span>
+          <div class="ob-track">
+            <div style="width:69%">
+            </div>
+          </div><span>● 已同步</span>
+          <div><span class="ob-av ob-c0">林</span><span class="ob-av ob-c1">陈</span><span class="ob-av ob-c2">苏</span><span class="ob-av ob-c3">周</span>
+          </div>
+        </div>
+      </section>
+      <label class="ob-item">
+        <div class="ob-row"><i data-icon="search"></i>
+          <input placeholder="搜索任务或负责人" oninput="document.querySelectorAll('.ob-task').forEach(el=>el.hidden=!el.textContent.includes(this.value.trim()))">
+        </div>
+      </label>
+      <div class="ob-metrics">
+        <section class="ob-card">
+          <div class="ob-row"><span class="ob-av ob-c0"><i data-icon="list"></i></span>
+            <div class="ob-grow">
+              <h2>待处理</h2><small>重点任务</small>
+            </div>
+          </div>
+          <article class="ob-item ob-task"><span class="ob-tag">原型</span>
+            <h3>导航状态标注</h3>
+            <div class="ob-row"><span class="ob-av ob-c0">林</span>林夏<small>12/25</small>
+            </div>
+          </article>
+          <article class="ob-item ob-task"><span class="ob-tag">线框</span>
+            <h3>图标网格校对</h3>
+            <div class="ob-row"><span class="ob-av ob-c1">陈</span>陈默<small>12/25</small>
+            </div>
+          </article>
+        </section>
+        <section class="ob-card">
+          <div class="ob-row"><span class="ob-av ob-c0"><i data-icon="clock"></i></span>
+            <div class="ob-grow">
+              <h2>进行中</h2><small>重点任务</small>
+            </div>
+          </div>
+          <article class="ob-item ob-task"><span class="ob-tag">原型</span>
+            <h3>移动端交互演示</h3>
+            <div class="ob-row"><span class="ob-av ob-c0">林</span>林夏<small>12/23</small>
+            </div>
+          </article>
+          <article class="ob-item ob-task"><span class="ob-tag">线框</span>
+            <h3>支付流程线框图</h3>
+            <div class="ob-row"><span class="ob-av ob-c1">陈</span>陈默<small>12/22</small>
+            </div>
+          </article>
+        </section>
+        <section class="ob-card">
+          <div class="ob-row"><span class="ob-av ob-c0"><i data-icon="search"></i></span>
+            <div class="ob-grow">
+              <h2>待验收</h2><small>重点任务</small>
+            </div>
+            <a class="ob-btn" href="/showcase/saas-orbito/04-review">验收</a>
+          </div>
+          <article class="ob-item ob-task"><span class="ob-tag">品牌</span>
+            <h3>星屿品牌手册 v2.4</h3>
+            <div class="ob-row"><span class="ob-av ob-c2">苏</span>苏晴<small>12/21</small>
+            </div>
+          </article>
+          <article class="ob-item ob-task"><span class="ob-tag">界面</span>
+            <h3>首页组件适配</h3>
+            <div class="ob-row"><span class="ob-av ob-c3">周</span>周予<small>12/23</small>
+            </div>
+          </article>
+        </section>
+        <section class="ob-card">
+          <div class="ob-row"><span class="ob-av ob-c0"><i data-icon="check"></i></span>
+            <div class="ob-grow">
+              <h2>已完成</h2><small>重点任务</small>
+            </div>
+          </div>
+          <article class="ob-item ob-task"><span class="ob-tag">品牌</span>
+            <h3>品牌色值归档</h3>
+            <div class="ob-row"><span class="ob-av ob-c2">苏</span>苏晴<small>12/19</small>
+            </div>
+          </article>
+          <article class="ob-item ob-task"><span class="ob-tag">界面</span>
+            <h3>设计变量同步</h3>
+            <div class="ob-row"><span class="ob-av ob-c3">周</span>周予<small>12/20</small>
+            </div>
+          </article>
+        </section>
+      </div>
+    </div>
+  </main>
+  <dialog>
+    <form onclick="if(event.target.tagName!=='BUTTON')return;event.preventDefault();if(event.target.value==='add'){if(!this.reportValidity())return;const task=document.querySelector('.ob-task').cloneNode(true);task.hidden=false;task.querySelector('h3').textContent=this.task.value;task.querySelector('.ob-tag').textContent='原型';document.querySelector('.ob-task').before(task);const search=document.querySelector('.ob-content input');search.value='';search.dispatchEvent(new Event('input'));document.querySelector('nav .ob-tag').textContent=document.querySelectorAll('.ob-task').length;this.reset()}this.closest('dialog').close()">
+      <h2>新建任务</h2>
+      <input class="ob-item" name="task" placeholder="任务名称" required maxlength="60"><p>原型设计 · 林夏 · 12 月 25 日</p>
+      <button type="button" class="ob-btn" value="add">添加任务</button> 
+      <button type="button" class="ob-btn" formnovalidate>取消</button>
+    </form>
+  </dialog>
+</div>
