@@ -10,6 +10,7 @@ const { positionals, values } = parseArgs({
   options: {
     dir: { type: 'string' },
     port: { type: 'string' },
+    scene: { type: 'string' },
     style: { type: 'string' },
     lan: { type: 'boolean' },
     version: { type: 'boolean', short: 'v' },
@@ -40,7 +41,7 @@ const HELP = `ScreenStudio — 面向 AI Agent 的多屏 UI 设计系统与 MCP 
   screenstudio setup    [claude|cursor|codex|antigravity|windsurf|all] [--dir ./design]  一行命令自动接入你的 AI Agent
   screenstudio serve    [--dir ./design] [--port 4310] [--lan]  启动本地多屏可视化工作台（默认仅监听 127.0.0.1）
   screenstudio mcp      [--dir ./design] [--port 4310]          以 MCP(stdio) 运行（自动在后台启动工作台）
-  screenstudio context  [--dir ./design] [--style <id>]         输出完整设计上下文（tokens.css + 标杆参考源码 + 多屏规范，Agent 动笔前必读）
+  screenstudio context  [--dir ./design] [--style <id>] [--scene auto|mobile|dashboard|web|landing|3d|delivery]         输出完整设计上下文（tokens.css + 标杆参考源码 + 多屏规范，Agent 动笔前必读）
   screenstudio projects                                         列出工作区中管理的全部多屏项目与当前激活项目
   screenstudio styles                                           列出全部可用视觉风格与适用场景
   screenstudio login    <SBSYNC-TOKEN>                          绑定官网云空间同步口令
@@ -81,7 +82,7 @@ if (values.help || cmd === 'help') {
     }
     project.setState({ style: values.style });
   }
-  console.log(buildDesignContextText(project, `http://localhost:${port}/#project`));
+  console.log(buildDesignContextText(project, `http://localhost:${port}/#project`, values.scene));
 } else if (cmd === 'projects') {
   const { listRegisteredProjects, getActiveProjectDir } = await import('../src/project.js');
   const list = listRegisteredProjects(getActiveProjectDir(dir));

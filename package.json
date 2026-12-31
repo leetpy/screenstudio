@@ -28,6 +28,7 @@
     "src/cloud-sync.js",
     "src/icons.js",
     "src/mcp.js",
+    "src/ui-components.js",
     "src/motions.js",
     "src/project.js",
     "src/render.js",
@@ -37,6 +38,8 @@
     "workbench/",
     "docs/components.md",
     "docs/rules.md",
+    "docs/guides-*.md",
+    "src/preview-check.js",
     "dist-mcp-app/",
     "previews-free/",
     "styles/_base.css",
@@ -95,6 +98,7 @@
     "url": "https://github.com/xintu1314/screenstudio/issues"
   },
   "devDependencies": {
-    "esbuild": "^0.28.2"
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.1"
   }
 }

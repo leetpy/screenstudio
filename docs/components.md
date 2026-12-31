@@ -103,3 +103,18 @@
 - **L3 内容强调**　统计复盘或会员页可突出一次关键数值变化，交易金额直接呈现最终值。
 - **L4 环境动效**　品牌展示页可用动态背景，离屏暂停，持续播放时提供暂停方式。
 - **L5 三维交互**　用于需要旋转查看或拆解的产品展示，加载失败仍可查看核心信息并完成主操作。
+
+## 跨项目复用工作台内置交互组件
+
+通过 ScreenStudio MCP 查询内置组件，无需先保存到项目。示例调用顺序如下。
+
+1. `list_ui_components({"platform":"mobile","category":"导航","tags":["胶囊"]})` 按分类和标签筛选，多个标签需同时满足。平台可选 `mobile` 或 `web`。
+2. 也可以直接用 `search_ui_components({"query":"流体 导航"})` 搜索名称、用途和交互。
+3. `get_ui_component({"id":"dock","platform":"mobile"})` 查看交互和动画参数。
+4. `get_ui_component_code({"id":"dock","platform":"mobile","lang":"zh"})` 获取可离线运行的 HTML、CSS 和 JavaScript 示例。按目标技术栈移植交互并接入业务数据，保留项目样式规范。英文示例使用 `lang:"en"`。
+
+以上工具只读。项目自己的组件仍使用 `list_components`、`read_component`、`save_component` 和 `delete_component`。
+
+### App 底部导航
+
+用 `list_ui_components({"platform":"mobile","tags":["底部导航"]})` 查询 10 款导航。调用 `get_ui_component({"id":"spring"})` 获取结构、布局尺寸、状态、动效与无障碍规范。只实现导航本身，沿用宿主项目的页面和路由。需要独立源码时再调用 `get_ui_component_code`。

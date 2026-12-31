@@ -81,6 +81,7 @@
           </div>
         </div>
 
+        <button data-m="components"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><path d="M17.5 2v9M13 6.5h9"/></svg><span class="nav-lbl">组件</span></button>
         <button data-m="motion"><svg viewBox="0 0 24 24"><path d="M5 12c2.5-6 5.5-6 7 0s4.5 6 7 0"/><circle cx="12" cy="12" r="2"/></svg><span class="nav-lbl">微动效</span></button>
         <div class="sb-side-k sb-side-k-in" id="sbNavSecWork">工作流</div>
         <button data-m="project"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg><span class="nav-lbl">我的项目</span></button>
@@ -127,6 +128,7 @@
       <nav class="cats" id="cats" aria-label="风格分类"></nav>
       <span class="top-mod-count" id="galleryCount"></span>
     </div>
+    <div class="top-mod-bar" id="componentBar" hidden></div>
     <div class="top-mod-bar" id="motionTopBar" hidden>
       <h2 class="top-mod-title" id="motionTopTitle">微交互动效</h2>
       <span class="top-mod-sep" aria-hidden="true"></span>
@@ -190,6 +192,7 @@
   </section>
 
   <!-- 1.5 动效库 -->
+  <section class="gallery" id="components" hidden></section>
   <section class="gallery" id="motionSec" hidden>
     <div class="mgrid" id="mgrid"></div>
   </section>

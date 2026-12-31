@@ -1127,3 +1127,19 @@ body.is-dark .auth-menu button.is-owner-act{color:#34d399}
   .adm-row{flex-direction:column;align-items:flex-start}
   .adm-row-acts{width:100%;justify-content:flex-start}
 }
+
+/* Interactive component library */
+#components>.mcats{margin:0 0 12px}
+.cx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px 20px;margin-top:22px}
+.cx-card{text-align:left;color:var(--ink);border:none;background:none;padding:0;max-width:550px}
+.cx-stage{border-radius:20px;width:min(100%,420px);height:min(60vh,550px);margin:auto}
+.cx-stage.web{width:min(100%,960px)}
+.cx-card .cx-stage{width:100%;height:auto;aspect-ratio:1.38;transition:transform .2s var(--ease)}
+.cx-card strong{display:block;margin:13px 0 5px;font-size:16px}
+.cx-card span,.cx-head span,#components>p{font-size:13px;color:var(--muted)}
+.cx-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.cx-head .apply-btn{margin-left:auto}
+#components>p{margin:18px 0 26px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.cx-card:hover .cx-stage{transform:translateY(-3px)}}
+.cx-bar{height:180px}
+.cx-card .cx-bar{background:var(--panel)}

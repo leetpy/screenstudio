@@ -1,3 +1,4 @@
+import { renderComponents } from './components.js';
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const safeCssColor = (c) => (/^#[0-9a-fA-F]{3,8}$|^(?:rgb|hsl)a?\([0-9.,%\s]+\)$/.test(String(c || '').trim()) ? String(c).trim() : '#888888');
@@ -297,6 +298,7 @@ function render() {
 
   // main stage sections
   $('#gallery').hidden = view !== 'gallery';
+  $('#componentBar').hidden = $('#components').hidden = view !== 'components';
   $('#motionSec').hidden = view !== 'motion';
   $('#system').hidden = view !== 'system';
   if ($('#agentSec')) $('#agentSec').hidden = view !== 'agent';
@@ -310,6 +312,9 @@ function render() {
     $('#rail').hidden = true;
     $('#empty').hidden = true;
     renderWideChannelView(view);
+  } else if (view === 'components') {
+    $('#rail').hidden = $('#empty').hidden = true;
+    renderComponents(abLang === 'en');
   } else if (view === 'motion') {
     $('#rail').hidden = true;
     $('#empty').hidden = true;
@@ -3751,8 +3756,8 @@ function applyWorkbenchLang(nextLang) {
   if (lb) lb.textContent = en ? '中文' : 'EN';
 
   const modeLabels = en
-    ? { gallery: 'Mobile Apps', watch: 'Watch / Micro', fold: 'iPhone Duo', dashboard: 'Dashboards', web: 'Websites', game: 'Game UI', datascreen: 'Data Screens', motion: 'Micro Motions', project: 'Projects', system: 'System', agent: 'Agent' }
-    : { gallery: '移动端 App', watch: '手表超小屏', fold: '折叠屏 Duo', dashboard: 'SaaS 后台', web: '网站设计', game: '游戏 UI', datascreen: '数据大屏', motion: '微动效', project: '我的项目', system: '规范', agent: 'AI 接入' };
+    ? { gallery: 'Mobile Apps', watch: 'Watch / Micro', fold: 'iPhone Duo', dashboard: 'Dashboards', web: 'Websites', game: 'Game UI', datascreen: 'Data Screens', components: 'Components', motion: 'Micro Motions', project: 'Projects', system: 'System', agent: 'Agent' }
+    : { gallery: '移动端 App', watch: '手表超小屏', fold: '折叠屏 Duo', dashboard: 'SaaS 后台', web: '网站设计', game: '游戏 UI', datascreen: '数据大屏', components: '组件', motion: '微动效', project: '我的项目', system: '规范', agent: 'AI 接入' };
   document.querySelectorAll('#mode button').forEach((b) => {
     const lbl = b.querySelector('.nav-lbl');
     if (modeLabels[b.dataset.m]) {
@@ -3978,7 +3983,7 @@ load().then(() => {
     view = 'project';
     render();
     if (projSlug && IS_PUBLIC_DEMO && currentUser) fetchCloudProjects(projSlug);
-  } else if (['#watch', '#fold', '#dashboard', '#web', '#game', '#datascreen', '#motion', '#system'].includes(location.hash)) {
+  } else if (['#watch', '#fold', '#dashboard', '#web', '#game', '#datascreen', '#components', '#motion', '#system'].includes(location.hash)) {
     view = location.hash.slice(1);
     render();
   } else if (location.hash === '#agent' || qs.get('view') === 'agent') {
@@ -4000,7 +4005,7 @@ window.addEventListener('hashchange', () => {
     view = 'project';
     render();
     if (slug && IS_PUBLIC_DEMO && currentUser) fetchCloudProjects(slug);
-  } else if (['#gallery', '#watch', '#fold', '#dashboard', '#web', '#game', '#datascreen', '#motion', '#system'].includes(location.hash)) {
+  } else if (['#gallery', '#watch', '#fold', '#dashboard', '#web', '#game', '#datascreen', '#components', '#motion', '#system'].includes(location.hash)) {
     view = location.hash.slice(1);
     render();
     $('#stage')?.scrollTo({ top: 0, left: 0 });

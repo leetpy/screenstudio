@@ -39,6 +39,7 @@ export function mcpConfig(dir) {
 
 const STATIC = {
   '/': 'index.html',
+  '/components.js': 'components.js',
   '/app.js': 'app.js',
   '/app.css': 'app.css',
   '/supabase.min.js': 'supabase.min.js',
@@ -83,7 +84,7 @@ function parseCookies(cookieHeader = '') {
   return out;
 }
 
-function resolveContainedAsset(baseDir, relPath) {
+export function resolveContainedAsset(baseDir, relPath) {
   if (!relPath || !fs.existsSync(baseDir)) return null;
   const candidate = path.resolve(baseDir, relPath);
   const ext = path.extname(candidate).toLowerCase();

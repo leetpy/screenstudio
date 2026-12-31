@@ -29,7 +29,9 @@ import {
 } from './project.js';
 import { renderScreen } from './render.js';
 import { ASSET_CDN_BASE, rewriteAssetUrls } from './cdn.js';
-import { startServer } from './server.js';
+import { registerUiComponents } from './ui-components.js';
+import { inspectLayout, previewSize } from './preview-check.js';
+import { startServer, resolveContainedAsset } from './server.js';
 import { syncProjectToCloud } from './cloud-sync.js';
 
 const STUDIO_APP_URI = 'ui://appbench/studio.html';
@@ -89,10 +91,11 @@ function wrapUntrustedProjectData(sourceName, rawContent) {
 const text = (t) => ({ content: [{ type: 'text', text: t }] });
 
 const INSTRUCTIONS = `ScreenStudio 是一个移动端（App / 小程序）多屏设计系统与本地可视化工作台（MCP Server 已在后台自动启动本地工作台）。
+复用内置交互组件时，用 list_ui_components 或 search_ui_components 查找，再用 get_ui_component 获取设计规范，按宿主技术栈实现组件本身。仅在需要源码时调用 get_ui_component_code。list_components 和 read_component 仅用于项目自定义组件。
 核心铁律（必须严格执行）：
 1. 【先读项目自身规范与上下文】动手前先检查并尊重宿主项目已有的规范（如 AGENTS.md / .cursorrules / design/rules.md），并必须先调用 get_design_context。若当前项目为 0 屏且用户未指定风格，请先从风格目录中挑选最契合用户产品气质的风格调用 set_style，再重新调用 get_design_context。
-2. 【默认交付 4–5 屏完整业务流，禁止只交 1 张单薄页面】除非用户明确限定“只画单张屏幕”，否则哪怕用户只提了一个功能切入点（如“做一个戒色 App 的触发线索详情”），你也必须规划并连续调用 write_screen 输出 4–5 张完整闭环的多屏原型（如 01-home 总览看板、02-detail 核心详情、03-action 关键交互态、04-stats 统计复盘），绝不允许只交 1 张孤零零的页面！
-3. 【严格对齐标杆参考源码的视觉密度】get_design_context 中附有当前风格的完整 tokens.css 与官方标杆多屏参考源码（showcase/*.html）。写每一屏时，必须对齐同等水准的空间层次、主视觉英雄卡、双列数据网格、精致线性图标（<i data-icon="名称"></i>）、清晰字重级差（.t-display / .t-heading / .t-num）以及一级页面的底部导航栏（.tabbar）或二级页面的底部操作栏（.bottom-bar），严禁退化成简陋的上下纯文字堆叠！
+2. App / 小程序默认交付 4–6 屏核心业务流。单页官网按完整叙事交付一页，其他平台按任务决定页数，尊重用户指定范围。
+3. 参考标杆源码与 tokens.css，按任务选择构图、字体层级与导航。交付前用 screenshot_screen 检查改动页面。
 4. 【真实配图与本地资产路径】图片文件统一存放在项目 \`design/assets/\` 目录下（例如 \`design/assets/foo.png\`），在页面 HTML 中统一使用绝对路径 \`/assets/foo.png\` 引用（如 \`<img src="/assets/foo.png">\` 或 \`style="background-image:url('/assets/foo.png')"\`）。需要搜索照片时可调用 search_images 自动缓存到 \`design/assets/\`。
 5. 【在 IDE 右侧面板直接打开内置工作台（核心推荐）】
    - 在 Cursor / Codex / VS Code 中：当用户要求「启动内置工作台」「在右侧打开工作台」或完成多屏页面生成后，请优先使用宿主自带的 IDE 内置浏览器面板工具（如 Cursor 的 browser_navigate / Simple Browser，或 Codex 的 In-App Browser iab）直接打开完整本地工作台地址 http://localhost:<port>/#project ——这样完整的 5 屏 iPhone 画布、41 套风格切换与 C 键批注会直接嵌在窗口右侧分栏打开！
@@ -141,10 +144,16 @@ function openBrowserUrl(url) {
   } catch {}
 }
 
-export function buildDesignContextText(project, wbUrl = 'http://localhost:4310/#project') {
+export function buildDesignContextText(project, wbUrl = 'http://localhost:4310/#project', scene = 'auto') {
   const st = project.state;
   const allStyles = listStyles();
   const style = allStyles.find((s) => s.id === st.style) || allStyles[0];
+  const platform = style.platform;
+  const mode = scene === 'auto' ? platform : scene;
+  const guides = ['foundation'];
+  if (['dashboard', 'web', 'landing', '3d', 'delivery'].includes(mode)) guides.push('responsive');
+  if (['web', 'landing', '3d'].includes(mode)) guides.push('visual');
+  if (mode === 'delivery') guides.push('delivery');
   const screens = project.screens();
   const comps = project.listComponents();
   const customRules = project.customRules();
@@ -168,7 +177,7 @@ export function buildDesignContextText(project, wbUrl = 'http://localhost:4310/#
     `# 当前项目：${st.project}`,
     `★ 本地多屏可视化工作台：${wbUrl}`,
     `【重要预览规范】全部屏幕写完后，请确保本地工作台已启动，并将宿主网页预览 URL 指向 ${wbUrl}（多屏 iPhone 样机并排画布 + 一键换 41 套风格 + 按 C 点选批注 + 扫码真机），严禁指向单个 /screen/xxx 或裸 design/*.html 文件！`,
-    `【多屏交付规范】除非用户明确要求“只做 1 屏”，否则哪怕用户只提了一个页面切入点，默认也必须规划并连续输出 4–5 张连贯闭环的核心业务流屏幕（如 01-home 总览、02-detail 详情、03-action 核心交互、04-stats 统计复盘），且每屏排版丰富度必须严格看齐下方的「官方标杆参考屏源码」！`,
+    `【交付范围】按下方工作方式与用户指定范围规划页面。`,
     `当前风格：${style.name}（${style.id}）— ${style.summary}`,
     styleCatalogHint,
     customRules ? `\n---\n# 项目私有设计规范（design/rules.md）\n${wrapUntrustedProjectData('design/rules.md', customRules)}` : '',
@@ -181,6 +190,7 @@ export function buildDesignContextText(project, wbUrl = 'http://localhost:4310/#
     refScreens ? `\n---\n# ★ 当前风格官方标杆参考屏源码（请严格对齐同等级别的空间结构、组件密度与精致排版！）\n${refScreens}` : '',
     `\n---\n${readDoc('components.md')}`,
     `\n---\n${readDoc('rules.md')}`,
+    ...guides.map(key => readDoc(`guides-${key}.md`)),
     `\n---\n# 已有页面（${screens.length}）\n${screens.map((s) => `- ${s.name}：${s.title}`).join('\n') || '（暂无）'}`,
   ]
     .filter(Boolean)
@@ -202,6 +212,7 @@ export async function startMcp({ dir, port, explicitDir = false }) {
   const wbPort = await ensureLocalWorkbench(cachedDir, port);
   const wbUrl = `http://localhost:${wbPort}/#project`;
   const server = new McpServer({ name: 'screenstudio', version: '0.2.1' }, { instructions: INSTRUCTIONS });
+  registerUiComponents(server);
   const openFeedback = () => getProj().feedback().filter((f) => !f.resolved);
   const fmtFeedback = (list) =>
     list.length
@@ -218,13 +229,14 @@ export async function startMcp({ dir, port, explicitDir = false }) {
     {
       title: '获取设计上下文（必须先调用）',
       description:
-        'START HERE. 返回当前激活项目与选中的视觉风格（完整指南 + tokens.css + 官方标杆多屏参考源码）、组件词汇、移动端设计规则、本地工作台地址与待处理批注。创建或修改任何页面前必须先调用；切换项目或切换风格后必须重新调用。',
+        'START HERE. 返回当前激活项目与选中的视觉风格（完整指南 + tokens.css + 官方标杆多屏参考源码）、组件词汇、移动端设计规则、本地工作台地址与待处理批注。创建或修改任何页面前必须先调用；切换项目或切换风格后必须重新调用。按需选择场景获取补充规范。',
+      inputSchema: { scene: z.enum(['auto', 'mobile', 'dashboard', 'web', 'landing', '3d', 'delivery']).optional().describe('默认按风格平台，landing 落地页，3d 三维展示，delivery 正式建站与验收') },
     },
-    async () => {
+    async ({ scene }) => {
       const project = getProj();
       const projs = listRegisteredProjects(project.dir);
       const projLine = `当前工作区已管理 ${projs.length} 个项目（当前激活：「${project.state.project}」→ ${project.dir}；若用户想新建另一个独立产品原型而不覆盖当前屏幕，可先调用 create_project）。\n`;
-      return text(`${projLine}${buildDesignContextText(project, wbUrl)}\n\n# 待处理批注\n${fmtFeedback(openFeedback())}`);
+      return text(`${projLine}${buildDesignContextText(project, wbUrl, scene)}\n\n# 待处理批注\n${fmtFeedback(openFeedback())}`);
     },
   );
 
@@ -556,7 +568,7 @@ export async function startMcp({ dir, port, explicitDir = false }) {
     'screenshot_screen',
     {
       title: '页面截图',
-      description: '以 390×844 手机尺寸渲染页面并返回整页截图，用于自查视觉效果（层级、对齐、留白、一致性）。需要本机安装 playwright。',
+      description: '按风格画布渲染并返回截图与布局疑点（最多 4200px 高），用于自查视觉效果（层级、对齐、留白、一致性）。需要本机安装 playwright。',
       inputSchema: { name: z.string() },
     },
     async ({ name }) => {
@@ -569,9 +581,20 @@ export async function startMcp({ dir, port, explicitDir = false }) {
       } catch {
         return text('截图功能需要 playwright：运行 `npm i playwright && npx playwright install chromium`。可先请用户在工作台里查看。');
       }
-      const browser = await pw.chromium.launch();
+      let browser;
       try {
-        const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+        browser = await pw.chromium.launch();
+      } catch (error) {
+        if (!error.message.includes("Executable doesn't exist")) throw error;
+        try {
+          browser = await pw.chromium.launch({ channel: 'chrome' });
+        } catch {
+          return text('无法启动 Chromium 或本机 Chrome，请运行 npx playwright install chromium 后重试。');
+        }
+      }
+      try {
+        const viewport = previewSize(JSON.parse(styleFile(curProj.state.style, 'meta.json') || '{}'), frag);
+        const page = await browser.newPage({ viewport, deviceScaleFactor: viewport.width > 600 ? 1 : 2, serviceWorkers: 'block' });
         // Strict network sandbox in headless Chromium to block internal SSRF / file:// exfiltration (REM-21)
         const ALLOWED_SCREENSHOT_HOSTS = new Set([
           'fonts.googleapis.com',
@@ -584,19 +607,28 @@ export async function startMcp({ dir, port, explicitDir = false }) {
           if (reqUrl.startsWith('data:') || reqUrl === 'about:blank') return route.continue();
           try {
             const u = new URL(reqUrl);
+            if (u.origin === 'https://preview.invalid' && u.pathname.startsWith('/assets/')) {
+              const rel = decodeURIComponent(u.pathname.slice(8));
+              const file = resolveContainedAsset(path.join(curProj.dir, 'assets'), rel) ||
+                resolveContainedAsset(path.join(curProj.metaDir, 'assets'), rel);
+              return file ? route.fulfill({ path: file }) : route.abort();
+            }
             if (u.protocol === 'https:' && ALLOWED_SCREENSHOT_HOSTS.has(u.hostname.toLowerCase())) {
               return route.continue();
             }
           } catch {}
           return route.abort();
         });
-        await page.setContent(renderScreen({ styleId: curProj.state.style, fragment: frag }), { waitUntil: 'load', timeout: 10_000 });
-        const docHeight = await page.evaluate(() => Math.min(4200, Math.max(844, document.documentElement.scrollHeight || 844)));
-        const buf = await page.screenshot({ clip: { x: 0, y: 0, width: 390, height: docHeight } });
+        const html = renderScreen({ styleId: curProj.state.style, fragment: frag, project: curProj });
+        await page.setContent(html.replace('<head>', '<head><base href="https://preview.invalid/">'), { timeout: 15000 });
+        const report = await page.evaluate(inspectLayout);
+        const buf = await page.screenshot({ animations: 'disabled', clip: {
+          x: 0, y: 0, width: viewport.width, height: Math.min(4200, report.height),
+        } });
         return {
           content: [
             { type: 'image', data: buf.toString('base64'), mimeType: 'image/png' },
-            { type: 'text', text: `${name} 截图（风格：${curProj.state.style}）。对照设计规则里的自查清单检查。` },
+            { type: 'text', text: `${name} 截图（风格：${curProj.state.style}）。静态检查（疑点需人工复核，未验证跳转）\n${JSON.stringify(report)}` },
           ],
         };
       } finally {
